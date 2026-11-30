@@ -216,6 +216,11 @@ export default function App() {
       <AdminModal
         open={showAdminModal}
         isAuthenticated={isAdminAuthenticated}
+        lots={lots}
+        onUploadComplete={(result) => {
+          appendSystemLog(`[ADMIN] Processed image for ${result.lot}: ${result.available}/${result.total_spaces} open.`);
+          loadLots(simulatedDelayMs, lots);
+        }}
         onLogin={() => {
           setIsAdminAuthenticated(true);
           appendSystemLog('[ADMIN] Admin login successful.');
