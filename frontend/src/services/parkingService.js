@@ -151,3 +151,23 @@ export async function updateDroneSettings(settings, token = null) {
   if (!res.ok) throw new Error('Failed to update drone settings');
   return res.json();
 }
+
+export async function uploadLotImage(lotCode, imageFile){
+  const formData = new FormData();
+  formData.append('lot', lotCode);
+  formData.append('image', imageFile);
+
+  const res = await fetch(`${API_BASE}/lots/upload/`, { method: 'POST', body: formData });
+  
+  let data = {};
+  try {
+    data = await res.json();
+  } catch {
+    // reply wasn't JSON, leave data empty
+  }
+
+  if (!res.ok) {
+    throw new Error(data.error || 'Failed to upload lot image');
+  }
+  return data;
+}
