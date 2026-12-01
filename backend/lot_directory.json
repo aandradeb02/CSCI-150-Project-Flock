@@ -119,71 +119,110 @@
     "name": "P4 Staff Lot",
     "category": "Staff",
     "image": "staff_p4.jpg",
-    "rows": [
+     "rows": [
         {
-            "id": "zone1", 
-            "corners": [[1883, 174], [6553,267], [6553,512], [1879, 412]],
+            "id": "zone1",
+            "corners": [[1883, 174], [6553, 267], [6553, 512], [1879, 412]],
             "spots": 37
         },
         {
             "id": "zone2",
-            "corners": [[6757, 246], [7348, 146], [7447, 372],[6757, 506]],
+            "corners": [[6757, 246], [7348, 146], [7447, 372], [6757, 506]],
             "spots": 5
         },
         {
             "id": "zone3",
-            "corners": [[1366, 762], [4113, 808], [4110, 1044],[1361, 1001]],
+            "corners": [[1366, 762], [4113, 808], [4110, 1044], [1361, 1001]],
             "spots": 22
         },
         {
             "id": "zone4",
-            "corners":[[1233, 1099], [4236, 1145], [4236,1392], [1233, 1339]],
+            "corners": [[1233, 1099], [4236, 1145], [4236, 1392], [1233, 1339]],
             "spots": 24
         },
         {
             "id": "zone5",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "corners": [[4809, 794], [6866, 843], [6866, 1082], [4804, 1058]],
+            "spots": 17
         },
         {
             "id": "zone6",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "corners": [[6866, 839], [7105, 818], [7143, 1081], [6866, 1085]],
+            "spots": 2
         },
         {
             "id": "zone7",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "corners": [[7103, 825], [7669, 666], [7774, 923], [7149, 1084]],
+            "spots": 5
         },
         {
             "id": "zone8",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "corners": [[4811, 1152], [6742, 1189], [6745, 1456], [4803, 1408]],
+            "spots": 16
         },
         {
             "id": "zone9",
-            "corners" :[[], [], [], []],
-            "spots": 26,
-            "skip": [14,15,16]
+            "corners": [[7329, 1109], [7774, 949], [7864, 1206], [7381, 1362]],
+            "spots": 4
         },
         {
             "id": "zone10",
-            "corners" :[[], [], [], []],
-            "spots": 26
+            "corners": [[6749, 1195], [7093, 1155], [7135, 1417], [6755, 1451]],
+            "spots": 3
         },
         {
             "id": "zone11",
-            "corners" :[[], [], [], []],
-            "spots": 24
+            "corners": [[7098, 1155], [7316, 1116], [7378, 1360], [7135, 1422]],
+            "spots": 2
         },
         {
             "id": "zone12",
-            "corners" :[[], [], [], []],
-            "spots": 30,
-            "skip": [1,2,3,4,5]
+            "corners": [[1105, 1673], [4218, 1716], [4220, 1982], [1099, 1926]],
+            "spots": 25
+        },
+        {
+            "id": "zone13",
+            "corners": [[1094, 2018], [4220, 2075], [4215, 2334], [1092, 2269]],
+            "spots": 25
+        },
+        {
+            "id": "zone14",
+            "corners": [[4799, 1734], [6764, 1764], [6763, 2042], [4797, 1990]],
+            "spots": 16,
+            "skip": [13, 14, 15]
+        },
+        {
+            "id": "zone15",
+            "corners": [[7348, 1737], [7805, 1603], [7898, 1864], [7400, 1990]],
+            "spots": 4
+        },
+        {
+            "id": "zone16",
+            "corners": [[6758, 1762], [7112, 1750], [7149, 2031], [6763, 2058]],
+            "spots": 3
+        },
+        {
+            "id": "zone17",
+            "corners": [[7120, 1753], [7348, 1737], [7386, 1991], [7155, 2028]],
+            "spots": 2
+        },
+        {
+            "id": "zone18",
+            "corners": [[1081, 2609], [4325, 2674], [4325, 2917], [1077, 2854]],
+            "spots": 26
+        },
+        {
+            "id": "zone19",
+            "corners": [[1211, 2960], [4202, 3014], [4202, 3254], [1213, 3196]],
+            "spots": 24
+        },
+        {
+            "id": "zone20",
+            "corners": [[1433, 3556], [4320, 3582], [4313, 3845], [1428, 3824]],
+            "spots": 23
         }
     ]
-    },
+},
 
     "P16S":{
     "name": "P16 Staff Lot",
@@ -275,133 +314,130 @@
     "image": "staff_p23.jpg",
     "rows": [
         {
-            "id": "zone1", 
-            "corners": [[], [], [], []],
-            "spots": 44
+            "id": "zone1",
+            "corners": [[13, 1098], [7504, 1183], [7711, 1584], [220, 1513]],
+            "spots": 29
         },
         {
             "id": "zone2",
-            "corners": [[], [], [],[]],
-            "spots": 22
+            "corners": [[580, 1943], [7756, 2087], [7520, 2505], [395, 2278]],
+            "spots": 28
         },
         {
             "id": "zone3",
-            "corners":[[], [], [],[]],
-            "spots": 24
+            "corners": [[893, 2349], [8028, 2547], [7849, 2873], [599, 2800]],
+            "spots": 28
         },
         {
             "id": "zone4",
-            "corners": [[], [], [], []],
-            "spots": 24,
-            "skip":[11,12,13,14,25,26,27,28]
+            "corners": [[762, 3257], [3352, 3285], [3575, 3698], [986, 3672]],
+            "spots": 10
+        },
+        {
+            "id": "zone5",
+            "corners": [[4221, 3317], [7028, 3317], [7264, 3742], [4435, 3698]],
+            "spots": 11
         }
     ]
     },
-    "P24S":{
+
+   "P24S":{
     "name": "P24 Staff Lot",
     "category": "Staff",
     "image": "staff_p24.jpg",
     "rows": [
         {
-            "id": "zone1", 
-            "corners": [[], [], [], []],
+            "id": "zone1",
+            "corners": [[2791, 778], [7533, 750], [7724, 1050], [2939, 1058]],
             "spots": 26,
-            "skip": [7,8,13,14]
+            "skip": [6, 7, 12, 13]
         },
         {
             "id": "zone2",
-            "corners": [[], [], [],[]],
+            "corners": [[494, 1319], [7706, 1309], [7536, 1595], [342, 1592]],
             "spots": 40
         },
         {
             "id": "zone3",
-            "corners":[[], [], [],[]],
+            "corners": [[730, 1693], [7933, 1676], [7763, 2002], [579, 1998]],
             "spots": 40
         },
         {
             "id": "zone4",
-            "corners": [[], [], [], []],
+            "corners": [[550, 2250], [7803, 2230], [7970, 2519], [699, 2540]],
             "spots": 40,
-            "skip": [29,30,31]
+            "skip": [28, 29, 30]
         },
         {
             "id": "zone5",
-            "corners": [[], [], [], []],
+            "corners": [[328, 2629], [7547, 2611], [7696, 2894], [490, 2905]],
             "spots": 40,
-            "skip": [31,32,33]
+            "skip": [30, 31, 32]
         },
         {
             "id": "zone6",
-            "corners": [[], [], [], []],
+            "corners": [[502, 3190], [7710, 3178], [7559, 3467], [343, 3471]],
             "spots": 40
         }
     ]
-    },
-    "P30S":{
+    },  
+
+   "P30S":{
     "name": "P30 Staff Lot",
     "category": "Staff",
     "images": [
         {"file": "staff_p30(1).jpg", "label": "1"},
-        {"file": "staff_p30(2).jpg", "label": "2"}
-        ],
+        {"file": "staff_p30(2).jpg", "label": "2"}],
     "rows": [
         {
-            "id": "zone1", 
-            "corners": [[], [], [], []],
-            "spots": 44,
-            "skip": [38,39]
+            "id": "zone1",
+            "corners": [[2754, 61], [3919, 61], [3915, 319], [2761, 326]],
+            "spots": 10
         },
         {
             "id": "zone2",
-            "corners": [[], [], [],[]],
-            "spots": 22
+            "corners": [[2747, 686], [5125, 678], [5127, 938], [2750, 947]],
+            "spots": 21
         },
         {
             "id": "zone3",
-            "corners":[[], [], [],[]],
-            "spots": 24
+            "corners": [[2743, 954], [5250, 943], [5249, 1199], [2739, 1225]],
+            "spots": 22
         },
         {
             "id": "zone4",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "corners": [[2750, 1562], [5368, 1561], [5369, 1818], [2750, 1836]],
+            "spots": 23
         },
         {
             "id": "zone5",
-            "corners": [[], [], [], []],
+            "corners": [[2750, 1841], [5477, 1823], [5488, 2098], [2751, 2098]],
             "spots": 24
         },
         {
             "id": "zone6",
-            "corners": [[], [], [], []],
-            "spots": 25
-        },
-        {
-            "id": "zone7",
-            "corners": [[], [], [], []],
-            "spots": 25
-        },
-        {
-            "id": "zone8",
-            "corners" :[[], [], [], []],
-            "spots": 26,
-            "skip": [14,15,16]
-        },
-        {
-            "id": "zone9",
-            "corners" :[[], [], [], []],
-            "spots": 26
-        },
-        {
-            "id": "zone10",
-            "corners" :[[], [], [], []],
+            "corners": [[2754, 2448], [5493, 2448], [5486, 2705], [2752, 2717]],
             "spots": 24
         },
         {
-            "id": "zone11",
-            "corners" :[[], [], [], []],
-            "spots": 30,
-            "skip": [1,2,3,4,5]
+            "id": "zone7",
+            "corners": [[2751, 2721], [5490, 2707], [5492, 2977], [2746, 2991]],
+            "spots": 24
+        },
+        {
+            "id": "zone8",
+            "corners": [[2985, 3336], [5494, 3334], [5485, 3593], [2988, 3603]],
+            "spots": 22
+        },
+        {
+            "id": "zone9",
+            "corners": [[2981, 3607], [5490, 3602], [5494, 3873], [2983, 3881]],
+            "spots": 22
+        },
+        {
+            "id": "zone10",
+            "corners": [[3038, 4217], [5534, 4210], [5538, 4434], [3031, 4455]],
+            "spots": 22
         }
     ]
     },
@@ -414,62 +450,47 @@
         ],
     "rows": [
         {
-            "id": "zone1", 
-            "corners": [[], [], [], []],
-            "spots": 44,
-            "skip": [38,39]
+            "id": "zone1",
+            "corners": [[3102, 643], [4200, 635], [4368, 912], [3267, 910]],
+            "spots": 6
         },
         {
             "id": "zone2",
-            "corners": [[], [], [],[]],
-            "spots": 22
+            "corners": [[5546, 643], [8031, 619], [8176, 904], [5712, 908]],
+            "spots": 14
         },
         {
             "id": "zone3",
-            "corners":[[], [], [],[]],
-            "spots": 24
+            "corners": [[671, 1269], [7592, 1256], [7363, 1625], [483, 1602]],
+            "spots": 38
         },
         {
             "id": "zone4",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "corners": [[493, 1617], [7516, 1635], [7372, 1919], [312, 1891]],
+            "spots": 39
         },
         {
             "id": "zone5",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "corners": [[147, 2247], [7428, 2235], [7672, 2601], [359, 2609]],
+            "spots": 41
         },
         {
             "id": "zone6",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "corners": [[197, 2618], [7491, 2610], [7659, 2911], [365, 2923]],
+            "spots": 41,
+            "skip": [12]
         },
         {
             "id": "zone7",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "corners": [[639, 3174], [7530, 3249], [7328, 3599], [392, 3645]],
+            "spots": 37,
+            "skip": [2]
         },
         {
             "id": "zone8",
-            "corners" :[[], [], [], []],
-            "spots": 26,
-            "skip": [14,15,16]
-        },
-        {
-            "id": "zone9",
-            "corners" :[[], [], [], []],
-            "spots": 26
-        },
-        {
-            "id": "zone10",
-            "corners" :[[], [], [], []],
-            "spots": 24
-        },
-        {
-            "id": "zone11",
-            "corners" :[[], [], [], []],
-            "spots": 30,
-            "skip": [1,2,3,4,5]
+            "corners": [[965, 3645], [6656, 3596], [6458, 3932], [802, 3928]],
+            "spots": 31,
+            "skip": [12]
         }
     ]
     },
@@ -477,129 +498,209 @@
     "name": "P1 Student Lot",
     "category": "Student",
     "image": "student_p1.jpg",
-    "rows": [
+     "rows": [
         {
-            "id": "zone1", 
-            "corners": [[], [], [], []],
-            "spots": 44,
-            "skip": [38,39]
+            "id": "zone1",
+            "direction": "horizontal",
+            "corners": [[951, 521], [3822, 518], [3821, 782], [951, 781]],
+            "spots": 25
         },
         {
             "id": "zone2",
-            "corners": [[], [], [],[]],
-            "spots": 22
+            "direction": "horizontal",
+            "corners": [[959, 1100], [3828, 1097], [3828, 1347], [960, 1371]],
+            "spots": 25
         },
         {
             "id": "zone3",
-            "corners":[[], [], [],[]],
+            "direction": "horizontal",
+            "corners": [[964, 1368], [3710, 1354], [3714, 1612], [963, 1622]],
             "spots": 24
         },
         {
             "id": "zone4",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[956, 1943], [3710, 1924], [3713, 2196], [957, 2199]],
+            "spots": 24,
+            "skip": [23]
         },
         {
             "id": "zone5",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[954, 2202], [3596, 2197], [3598, 2439], [954, 2444]],
+            "spots": 23
         },
         {
             "id": "zone6",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "direction": "horizontal",
+            "corners": [[951, 2787], [3489, 2776], [3484, 3018], [948, 3022]],
+            "spots": 22
         },
         {
             "id": "zone7",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "direction": "horizontal",
+            "corners": [[950, 3034], [3491, 3018], [3493, 3290], [948, 3290]],
+            "spots": 22
         },
         {
             "id": "zone8",
-            "corners" :[[], [], [], []],
-            "spots": 26,
-            "skip": [14,15,16]
+            "direction": "horizontal",
+            "corners": [[951, 3611], [3360, 3611], [3370, 3857], [946, 3869]],
+            "spots": 21,
+            "skip": [20]
         },
         {
             "id": "zone9",
-            "corners" :[[], [], [], []],
-            "spots": 26
+            "direction": "horizontal",
+            "corners": [[953, 3863], [3376, 3861], [3380, 4123], [951, 4117]],
+            "spots": 21,
+            "skip": [20]
         },
         {
             "id": "zone10",
-            "corners" :[[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[944, 4445], [3261, 4442], [3265, 4696], [946, 4711]],
+            "spots": 20
         },
         {
             "id": "zone11",
-            "corners" :[[], [], [], []],
-            "spots": 30,
-            "skip": [1,2,3,4,5]
+            "direction": "horizontal",
+            "corners": [[948, 5144], [3253, 5138], [3263, 5404], [953, 5404]],
+            "spots": 20
+        },
+        {
+            "id": "zone12",
+            "direction": "vertical",
+            "corners": [[773, 5935], [1031, 5941], [1025, 7436], [780, 7442]],
+            "spots": 13
+        },
+        {
+            "id": "zone13",
+            "direction": "vertical",
+            "corners": [[1032, 5944], [1277, 5946], [1288, 7439], [1025, 7439]],
+            "spots": 13
+        },
+        {
+            "id": "zone14",
+            "direction": "vertical",
+            "corners": [[1619, 5824], [1869, 5822], [1866, 7430], [1613, 7415]],
+            "spots": 14
+        },
+        {
+            "id": "zone15",
+            "direction": "vertical",
+            "corners": [[1870, 5827], [2113, 5828], [2115, 7425], [1867, 7425]],
+            "spots": 14
+        },
+        {
+            "id": "zone16",
+            "direction": "vertical",
+            "corners": [[2460, 5820], [2710, 5820], [2710, 7433], [2457, 7431]],
+            "spots": 14
+        },
+        {
+            "id": "zone17",
+            "direction": "vertical",
+            "corners": [[2710, 5821], [2962, 5820], [2975, 7441], [2709, 7439]],
+            "spots": 14
+        },
+        {
+            "id": "zone18",
+            "direction": "vertical",
+            "corners": [[3279, 5833], [3549, 5830], [3555, 7435], [3282, 7435]],
+            "spots": 14
+        },
+        {
+            "id": "zone19",
+            "direction": "vertical",
+            "corners": [[196, 553], [454, 556], [444, 4704], [187, 4699]],
+            "spots": 36
+        },
+        {
+            "id": "zone20",
+            "direction": "vertical",
+            "corners": [[190, 5159], [446, 5167], [451, 8023], [184, 8026]],
+            "spots": 25
         }
     ]
-    },
+},
     "P5":{
     "name": "P5 Student Lot",
     "category": "Student",
     "images":["student_p5.jpg"],
     "rows": [
         {
-            "id": "zone1", 
-            "corners": [[], [], [], []],
-            "spots": 44,
-            "skip": [38,39]
+            "id": "zone1",
+            "direction": "horizontal",
+            "corners": [[2389, 4155], [5908, 4186], [5908, 4422], [2387, 4394]],
+            "spots": 33
         },
         {
             "id": "zone2",
-            "corners": [[], [], [],[]],
-            "spots": 22
+            "direction": "horizontal",
+            "corners": [[2290, 3617], [6433, 3648], [6433, 3891], [2288, 3851]],
+            "spots": 39
         },
         {
             "id": "zone3",
-            "corners":[[], [], [],[]],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[2287, 3373], [6436, 3408], [6437, 3647], [2290, 3617]],
+            "spots": 39,
+            "skip": [15]
         },
         {
             "id": "zone4",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[1875, 2594], [6444, 2634], [6441, 2873], [1873, 2835]],
+            "spots": 43
         },
         {
             "id": "zone5",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[1978, 2838], [6442, 2874], [6440, 3112], [1974, 3078]],
+            "spots": 42
         },
         {
             "id": "zone6",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "direction": "horizontal",
+            "corners": [[1776, 2057], [6443, 2095], [6442, 2335], [1774, 2297]],
+            "spots": 44
         },
         {
             "id": "zone7",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "direction": "horizontal",
+            "corners": [[1781, 1820], [6446, 1852], [6447, 2092], [1779, 2059]],
+            "spots": 44
         },
         {
             "id": "zone8",
-            "corners" :[[], [], [], []],
-            "spots": 26,
-            "skip": [14,15,16]
+            "direction": "horizontal",
+            "corners": [[1786, 1303], [6449, 1353], [6453, 1559], [1789, 1523]],
+            "spots": 44
         },
         {
             "id": "zone9",
-            "corners" :[[], [], [], []],
-            "spots": 26
+            "direction": "horizontal",
+            "corners": [[1358, 1031], [6456, 1078], [6456, 1286], [1357, 1240]],
+            "spots": 48
         },
         {
             "id": "zone10",
-            "corners" :[[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[1369, 496], [6456, 537], [6451, 779], [1368, 735]],
+            "spots": 48
         },
         {
             "id": "zone11",
-            "corners" :[[], [], [], []],
-            "spots": 30,
-            "skip": [1,2,3,4,5]
+            "direction": "horizontal",
+            "corners": [[1371, 256], [6461, 306], [6459, 533], [1370, 495]],
+            "spots": 48
+        },
+        {
+            "id": "zone12",
+            "direction": "vertical",
+            "corners": [[6939, 94], [7161, 91], [7151, 4154], [6900, 4145]],
+            "spots": 38
         }
     ]
     },
@@ -607,64 +708,169 @@
     "name": "P6 Student Lot",
     "category": "Student",
     "image": ["student_p6.jpg"],
-    "rows": [
+     "rows": [
         {
-            "id": "zone1", 
-            "corners": [[], [], [], []],
-            "spots": 44,
-            "skip": [38,39]
+            "id": "zone1",
+            "direction": "horizontal",
+            "corners": [[64, 744], [1372, 755], [1372, 928], [65, 919]],
+            "spots": 17
         },
         {
             "id": "zone2",
-            "corners": [[], [], [],[]],
-            "spots": 22
+            "direction": "horizontal",
+            "corners": [[179, 1135], [3846, 1161], [3847, 1333], [177, 1308]],
+            "spots": 48
         },
         {
             "id": "zone3",
-            "corners":[[], [], [],[]],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[178, 1310], [3845, 1334], [3844, 1503], [177, 1475]],
+            "spots": 48
         },
         {
             "id": "zone4",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[176, 1694], [3847, 1715], [3846, 1893], [175, 1869]],
+            "spots": 48
         },
         {
             "id": "zone5",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[176, 1871], [3843, 1895], [3841, 2064], [174, 2038]],
+            "spots": 48
         },
         {
             "id": "zone6",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "direction": "horizontal",
+            "corners": [[174, 2251], [3839, 2278], [3840, 2452], [177, 2427]],
+            "spots": 48
         },
         {
             "id": "zone7",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "direction": "horizontal",
+            "corners": [[401, 2428], [3839, 2453], [3841, 2624], [400, 2596]],
+            "spots": 45
         },
         {
             "id": "zone8",
-            "corners" :[[], [], [], []],
-            "spots": 26,
-            "skip": [14,15,16]
+            "direction": "horizontal",
+            "corners": [[475, 2818], [3841, 2829], [3841, 2987], [480, 2968]],
+            "spots": 44
         },
         {
             "id": "zone9",
-            "corners" :[[], [], [], []],
-            "spots": 26
+            "direction": "horizontal",
+            "corners": [[162, 3012], [3842, 3038], [3844, 3185], [162, 3154]],
+            "spots": 48
         },
         {
             "id": "zone10",
-            "corners" :[[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[168, 3375], [3835, 3401], [3835, 3571], [170, 3547]],
+            "spots": 48
         },
         {
             "id": "zone11",
-            "corners" :[[], [], [], []],
-            "spots": 30,
-            "skip": [1,2,3,4,5]
+            "direction": "horizontal",
+            "corners": [[171, 3548], [3836, 3572], [3835, 3744], [169, 3726]],
+            "spots": 48
+        },
+        {
+            "id": "zone12",
+            "direction": "horizontal",
+            "corners": [[166, 3938], [3833, 3961], [3836, 4132], [166, 4092]],
+            "spots": 48,
+            "skip": [24]
+        },
+        {
+            "id": "zone13",
+            "direction": "horizontal",
+            "corners": [[399, 4095], [3834, 4139], [3833, 4308], [397, 4290]],
+            "spots": 45
+        },
+        {
+            "id": "zone14",
+            "direction": "horizontal",
+            "corners": [[388, 4498], [3828, 4520], [3829, 4690], [388, 4669]],
+            "spots": 45
+        },
+        {
+            "id": "zone15",
+            "direction": "horizontal",
+            "corners": [[387, 4668], [3827, 4693], [3829, 4872], [386, 4845]],
+            "spots": 45
+        },
+        {
+            "id": "zone16",
+            "direction": "horizontal",
+            "corners": [[156, 5065], [3831, 5077], [3830, 5225], [156, 5202]],
+            "spots": 48
+        },
+        {
+            "id": "zone17",
+            "direction": "horizontal",
+            "corners": [[148, 5254], [3826, 5281], [3830, 5422], [148, 5407]],
+            "spots": 48
+        },
+        {
+            "id": "zone18",
+            "direction": "horizontal",
+            "corners": [[156, 5624], [3821, 5639], [3819, 5810], [156, 5789]],
+            "spots": 48
+        },
+        {
+            "id": "zone19",
+            "direction": "horizontal",
+            "corners": [[380, 5790], [3824, 5813], [3826, 5983], [381, 5969]],
+            "spots": 45
+        },
+        {
+            "id": "zone20",
+            "direction": "horizontal",
+            "corners": [[381, 6182], [3823, 6203], [3819, 6370], [382, 6353]],
+            "spots": 45
+        },
+        {
+            "id": "zone21",
+            "direction": "horizontal",
+            "corners": [[146, 6351], [3821, 6371], [3821, 6544], [145, 6526]],
+            "spots": 48
+        },
+        {
+            "id": "zone22",
+            "direction": "horizontal",
+            "corners": [[152, 6737], [3816, 6760], [3816, 6930], [153, 6912]],
+            "spots": 48
+        },
+        {
+            "id": "zone23",
+            "direction": "horizontal",
+            "corners": [[151, 6912], [3818, 6931], [3819, 7103], [151, 7088]],
+            "spots": 48
+        },
+        {
+            "id": "zone24",
+            "direction": "horizontal",
+            "corners": [[602, 7303], [3814, 7322], [3815, 7493], [603, 7475]],
+            "spots": 42
+        },
+        {
+            "id": "zone25",
+            "direction": "horizontal",
+            "corners": [[605, 7802], [3814, 7810], [3814, 7995], [604, 7973]],
+            "spots": 42
+        },
+        {
+            "id": "zone26",
+            "direction": "vertical",
+            "corners": [[4187, 972], [4359, 970], [4342, 3432], [4184, 3432]],
+            "spots": 32
+        },
+        {
+            "id": "zone27",
+            "direction": "vertical",
+            "corners": [[4176, 4255], [4339, 4256], [4333, 7633], [4162, 7634]],
+            "spots": 44
         }
     ]
     },
@@ -675,130 +881,472 @@
         {"file": "student_p15(1).jpg", "label": "1"},
         {"file": "student_p15(2).jpg", "label": "2"}
         ],
-    "rows": [
+     "rows": [
         {
-            "id": "zone1", 
-            "corners": [[], [], [], []],
-            "spots": 44,
-            "skip": [38,39]
+            "id": "zone1",
+            "direction": "horizontal",
+            "corners": [[54, 1298], [902, 1296], [1063, 1533], [201, 1515]],
+            "spots": 6
         },
         {
             "id": "zone2",
-            "corners": [[], [], [],[]],
-            "spots": 22
+            "direction": "horizontal",
+            "corners": [[1098, 1296], [1387, 1294], [1539, 1531], [1250, 1531]],
+            "spots": 2
         },
         {
             "id": "zone3",
-            "corners":[[], [], [],[]],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[1563, 1300], [7771, 1377], [7935, 1608], [1721, 1541]],
+            "spots": 42,
+            "skip": [5, 6, 7, 30, 31, 32]
         },
         {
             "id": "zone4",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[555, 1784], [6643, 1834], [6489, 2099], [408, 2038]],
+            "spots": 44
         },
         {
             "id": "zone5",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[6920, 1843], [7474, 1855], [7323, 2101], [6769, 2104]],
+            "spots": 4
         },
         {
             "id": "zone6",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "direction": "horizontal",
+            "corners": [[684, 2044], [7475, 2114], [7311, 2384], [535, 2301]],
+            "spots": 48
         },
         {
             "id": "zone7",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "direction": "vertical",
+            "corners": [[7920, 2252], [8172, 2262], [8174, 2380], [7915, 2376]],
+            "spots": 1
         },
         {
             "id": "zone8",
-            "corners" :[[], [], [], []],
-            "spots": 26,
-            "skip": [14,15,16]
+            "direction": "vertical",
+            "corners": [[7922, 2442], [8176, 2452], [8175, 2563], [7919, 2569]],
+            "spots": 1
         },
         {
             "id": "zone9",
-            "corners" :[[], [], [], []],
-            "spots": 26
+            "direction": "horizontal",
+            "corners": [[5623, 2619], [7785, 2614], [7956, 2875], [5779, 2845]],
+            "spots": 15
         },
         {
             "id": "zone10",
-            "corners" :[[], [], [], []],
-            "spots": 24
-        },
-        {
-            "id": "zone11",
-            "corners" :[[], [], [], []],
-            "spots": 30,
-            "skip": [1,2,3,4,5]
+            "direction": "horizontal",
+            "corners": [[529, 2572], [5485, 2610], [5636, 2848], [676, 2793]],
+            "spots": 34
         }
     ]
     },
     "P20":{
-    "name": "P20 Staff Lot",
-    "category": "Staff",
-    "image": "staff_p20.jpg",
-    "rows": [
+    "name": "P20 Student Lot",
+    "category": "Student",
+     "images": [
+        {"file": "student_p20(1).jpg", "label": "1"},
+        {"file": "student_p20(2).jpg", "label": "2"}],
+       "rows": [
         {
-            "id": "zone1", 
-            "corners": [[], [], [], []],
-            "spots": 44,
-            "skip": [38,39]
+            "id": "zone1",
+            "direction": "horizontal",
+            "corners": [[1568, 63], [2288, 70], [2289, 185], [1568, 181]],
+            "spots": 14
         },
         {
             "id": "zone2",
-            "corners": [[], [], [],[]],
-            "spots": 22
+            "direction": "horizontal",
+            "corners": [[1568, 182], [2289, 186], [2287, 295], [1566, 292]],
+            "spots": 14
         },
         {
             "id": "zone3",
-            "corners":[[], [], [],[]],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[1564, 437], [2288, 444], [2286, 557], [1566, 554]],
+            "spots": 14
         },
         {
             "id": "zone4",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[1567, 555], [2285, 558], [2284, 669], [1566, 669]],
+            "spots": 14
         },
         {
             "id": "zone5",
-            "corners": [[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[1565, 814], [2285, 822], [2284, 932], [1565, 929]],
+            "spots": 14
         },
         {
             "id": "zone6",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "direction": "horizontal",
+            "corners": [[1565, 930], [2284, 932], [2284, 1045], [1565, 1042]],
+            "spots": 14
         },
         {
             "id": "zone7",
-            "corners": [[], [], [], []],
-            "spots": 25
+            "direction": "horizontal",
+            "corners": [[1563, 1188], [2282, 1191], [2283, 1307], [1564, 1304]],
+            "spots": 14
         },
         {
             "id": "zone8",
-            "corners" :[[], [], [], []],
-            "spots": 26,
-            "skip": [14,15,16]
+            "direction": "horizontal",
+            "corners": [[1563, 1305], [2283, 1308], [2284, 1425], [1563, 1413]],
+            "spots": 14
         },
         {
             "id": "zone9",
-            "corners" :[[], [], [], []],
-            "spots": 26
+            "direction": "horizontal",
+            "corners": [[1563, 1558], [2282, 1566], [2281, 1682], [1564, 1679]],
+            "spots": 14
         },
         {
             "id": "zone10",
-            "corners" :[[], [], [], []],
-            "spots": 24
+            "direction": "horizontal",
+            "corners": [[1564, 1680], [2281, 1682], [2281, 1796], [1562, 1794]],
+            "spots": 14
         },
         {
             "id": "zone11",
-            "corners" :[[], [], [], []],
-            "spots": 30,
-            "skip": [1,2,3,4,5]
+            "direction": "horizontal",
+            "corners": [[1557, 1935], [2279, 1942], [2279, 2057], [1559, 2054]],
+            "spots": 14
+        },
+        {
+            "id": "zone12",
+            "direction": "horizontal",
+            "corners": [[1559, 2055], [2279, 2059], [2279, 2169], [1556, 2169]],
+            "spots": 14
+        },
+        {
+            "id": "zone13",
+            "direction": "horizontal",
+            "corners": [[1558, 2311], [2279, 2313], [2278, 2430], [1559, 2426]],
+            "spots": 14
+        },
+        {
+            "id": "zone14",
+            "direction": "horizontal",
+            "corners": [[1559, 2427], [2279, 2430], [2278, 2543], [1559, 2538]],
+            "spots": 14
+        },
+        {
+            "id": "zone15",
+            "direction": "horizontal",
+            "corners": [[1440, 2683], [2255, 2691], [2254, 2803], [1440, 2800]],
+            "spots": 14
+        },
+        {
+            "id": "zone16",
+            "direction": "horizontal",
+            "corners": [[1385, 2799], [2255, 2803], [2254, 2927], [1383, 2919]],
+            "spots": 16
+        },
+        {
+            "id": "zone17",
+            "direction": "horizontal",
+            "corners": [[1273, 3070], [2256, 3070], [2255, 3186], [1275, 3186]],
+            "spots": 18,
+            "skip": [7]
+        },
+        {
+            "id": "zone18",
+            "direction": "horizontal",
+            "corners": [[1275, 3186], [2255, 3186], [2254, 3307], [1275, 3304]],
+            "spots": 18
+        },
+        {
+            "id": "zone19",
+            "direction": "horizontal",
+            "corners": [[1312, 3447], [2284, 3452], [2285, 3568], [1313, 3565]],
+            "spots": 18
+        },
+        {
+            "id": "zone20",
+            "direction": "horizontal",
+            "corners": [[1311, 3565], [2286, 3570], [2288, 3682], [1311, 3678]],
+            "spots": 18
+        },
+        {
+            "id": "zone21",
+            "direction": "horizontal",
+            "corners": [[1311, 3827], [2285, 3832], [2285, 3948], [1309, 3946]],
+            "spots": 18
+        },
+        {
+            "id": "zone22",
+            "direction": "horizontal",
+            "corners": [[1310, 3948], [2288, 3954], [2289, 4067], [1310, 4055]],
+            "spots": 18,
+            "skip": [10]
+        },
+        {
+            "id": "zone23",
+            "direction": "horizontal",
+            "corners": [[1243, 4214], [2214, 4211], [2215, 4332], [1244, 4331]],
+            "spots": 18,
+            "skip": [7]
+        },
+        {
+            "id": "zone24",
+            "direction": "horizontal",
+            "corners": [[2525, 66], [4216, 73], [4216, 190], [2522, 183]],
+            "spots": 33
+        },
+        {
+            "id": "zone25",
+            "direction": "horizontal",
+            "corners": [[2524, 184], [4216, 189], [4215, 301], [2524, 296]],
+            "spots": 33
+        },
+        {
+            "id": "zone26",
+            "direction": "horizontal",
+            "corners": [[2523, 440], [4212, 450], [4212, 566], [2522, 558]],
+            "spots": 33
+        },
+        {
+            "id": "zone27",
+            "direction": "horizontal",
+            "corners": [[2521, 559], [4214, 566], [4215, 681], [2520, 673]],
+            "spots": 33
+        },
+        {
+            "id": "zone28",
+            "direction": "horizontal",
+            "corners": [[2523, 818], [4215, 828], [4215, 942], [2523, 931]],
+            "spots": 33
+        },
+        {
+            "id": "zone29",
+            "direction": "horizontal",
+            "corners": [[2522, 932], [4217, 944], [4216, 1053], [2521, 1045]],
+            "spots": 33
+        },
+        {
+            "id": "zone30",
+            "direction": "horizontal",
+            "corners": [[2516, 1195], [4210, 1200], [4211, 1313], [2519, 1303]],
+            "spots": 33
+        },
+        {
+            "id": "zone31",
+            "direction": "horizontal",
+            "corners": [[2519, 1304], [4213, 1314], [4214, 1430], [2520, 1413]],
+            "spots": 33
+        },
+        {
+            "id": "zone32",
+            "direction": "horizontal",
+            "corners": [[2517, 1565], [4210, 1572], [4210, 1691], [2518, 1681]],
+            "spots": 33
+        },
+        {
+            "id": "zone33",
+            "direction": "horizontal",
+            "corners": [[2518, 1681], [4210, 1691], [4210, 1805], [2518, 1801]],
+            "spots": 33
+        },
+        {
+            "id": "zone34",
+            "direction": "horizontal",
+            "corners": [[2521, 1942], [4208, 1947], [4210, 2066], [2522, 2057]],
+            "spots": 33
+        },
+        {
+            "id": "zone35",
+            "direction": "horizontal",
+            "corners": [[2523, 2056], [4209, 2065], [4212, 2179], [2521, 2169]],
+            "spots": 33
+        },
+        {
+            "id": "zone36",
+            "direction": "horizontal",
+            "corners": [[2516, 2311], [4253, 2321], [4255, 2438], [2516, 2432]],
+            "spots": 34
+        },
+        {
+            "id": "zone37",
+            "direction": "horizontal",
+            "corners": [[2518, 2433], [4256, 2438], [4257, 2556], [2517, 2548]],
+            "spots": 34
+        },
+        {
+            "id": "zone38",
+            "direction": "horizontal",
+            "corners": [[2519, 2692], [4427, 2695], [4428, 2813], [2521, 2806]],
+            "spots": 35,
+            "skip": [16]
+        },
+        {
+            "id": "zone39",
+            "direction": "horizontal",
+            "corners": [[2521, 2807], [4428, 2815], [4429, 2934], [2522, 2932]],
+            "spots": 35,
+            "skip": [16]
+        },
+        {
+            "id": "zone40",
+            "direction": "horizontal",
+            "corners": [[2521, 3065], [4421, 3070], [4424, 3196], [2522, 3191]],
+            "spots": 35,
+            "skip": [29]
+        },
+        {
+            "id": "zone41",
+            "direction": "horizontal",
+            "corners": [[2521, 3194], [4425, 3196], [4426, 3311], [2522, 3308]],
+            "spots": 35,
+            "skip": [26]
+        },
+        {
+            "id": "zone42",
+            "direction": "horizontal",
+            "corners": [[3814, 3457], [4413, 3457], [4416, 3580], [3815, 3573]],
+            "spots": 11
+        },
+        {
+            "id": "zone43",
+            "direction": "horizontal",
+            "corners": [[3815, 3575], [4418, 3580], [4420, 3696], [3815, 3685]],
+            "spots": 11
+        },
+        {
+            "id": "zone44",
+            "direction": "horizontal",
+            "corners": [[2554, 3831], [4023, 3843], [4023, 3954], [2553, 3950]],
+            "spots": 27,
+            "skip": [13]
+        },
+        {
+            "id": "zone45",
+            "direction": "horizontal",
+            "corners": [[2553, 3951], [4024, 3954], [4024, 4081], [2553, 4067]],
+            "spots": 27,
+            "skip": [10]
+        },
+        {
+            "id": "zone46",
+            "direction": "horizontal",
+            "corners": [[2582, 4211], [4151, 4220], [4153, 4342], [2581, 4331]],
+            "spots": 29,
+            "skip": [6, 14, 22]
+        },
+        {
+            "id": "zone47",
+            "direction": "horizontal",
+            "corners": [[4784, 2812], [7279, 2814], [7278, 2945], [4785, 2934]],
+            "spots": 46,
+            "skip": [13, 31]
+        },
+        {
+            "id": "zone48",
+            "direction": "horizontal",
+            "corners": [[4783, 3076], [5220, 3082], [5223, 3196], [4785, 3197]],
+            "spots": 8
+        },
+        {
+            "id": "zone49",
+            "direction": "horizontal",
+            "corners": [[4785, 3197], [5223, 3196], [5222, 3321], [4785, 3312]],
+            "spots": 8
+        },
+        {
+            "id": "zone50",
+            "direction": "horizontal",
+            "corners": [[6886, 3075], [7321, 3081], [7320, 3204], [6886, 3201]],
+            "spots": 8
+        },
+        {
+            "id": "zone51",
+            "direction": "horizontal",
+            "corners": [[6886, 3200], [7320, 3204], [7321, 3324], [6883, 3323]],
+            "spots": 8
+        },
+        {
+            "id": "zone52",
+            "direction": "horizontal",
+            "corners": [[4783, 3457], [5816, 3464], [5815, 3580], [4783, 3576]],
+            "spots": 19
+        },
+        {
+            "id": "zone53",
+            "direction": "horizontal",
+            "corners": [[4783, 3575], [5816, 3583], [5817, 3699], [4783, 3690]],
+            "spots": 19
+        },
+        {
+            "id": "zone54",
+            "direction": "horizontal",
+            "corners": [[4783, 3836], [5815, 3847], [5817, 3960], [4783, 3959]],
+            "spots": 19,
+            "skip": [11]
+        },
+        {
+            "id": "zone55",
+            "direction": "horizontal",
+            "corners": [[4785, 3958], [5816, 3960], [5817, 4078], [4782, 4076]],
+            "spots": 19,
+            "skip": [8]
+        },
+        {
+            "id": "zone56",
+            "direction": "horizontal",
+            "corners": [[4524, 4214], [4675, 4218], [4674, 4339], [4522, 4334]],
+            "spots": 3
+        },
+        {
+            "id": "zone57",
+            "direction": "horizontal",
+            "corners": [[4767, 4219], [5042, 4217], [5041, 4342], [4768, 4343]],
+            "spots": 5
+        },
+        {
+            "id": "zone58",
+            "direction": "horizontal",
+            "corners": [[5097, 4218], [5746, 4223], [5746, 4345], [5098, 4345]],
+            "spots": 12,
+            "skip": [6]
+        },
+        {
+            "id": "zone59",
+            "direction": "horizontal",
+            "corners": [[6181, 3461], [7321, 3464], [7322, 3578], [6182, 3582]],
+            "spots": 21
+        },
+        {
+            "id": "zone60",
+            "direction": "horizontal",
+            "corners": [[6182, 3582], [7323, 3577], [7325, 3700], [6180, 3702]],
+            "spots": 21
+        },
+        {
+            "id": "zone61",
+            "direction": "horizontal",
+            "corners": [[6179, 3839], [7320, 3848], [7319, 3965], [6179, 3963]],
+            "spots": 21,
+            "skip": [13]
+        },
+        {
+            "id": "zone62",
+            "direction": "horizontal",
+            "corners": [[6178, 3964], [7320, 3965], [7321, 4084], [6179, 4088]],
+            "spots": 21,
+            "skip": [10]
+        },
+        {
+            "id": "zone63",
+            "direction": "horizontal",
+            "corners": [[6167, 4224], [7306, 4228], [7307, 4348], [6168, 4345]],
+            "spots": 21,
+            "skip": [6, 14]
         }
     ]
-    }
+}
 }

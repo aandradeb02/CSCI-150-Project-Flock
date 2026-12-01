@@ -1,5 +1,6 @@
 # draw_zones.py : check a lot's map before counting
 # Draws every row (blue), every spot (yellow) and skipped spots (red X)
+# Rows can be "direction": "vertical"; no direction means horizontal.
 # from lot_directory.json onto the lot's image. No YOLO needed.
 #
 # Run (from Backend):  python draw_zones.py S1          (every snapshot)
@@ -28,27 +29,44 @@ def find_image(name):
     return IMAGES_DIRS[0] / name
 
 
-def order_corners(corners):
-    """Put 4 corners in TL, TR, BR, BL order, whatever order they were typed in.
-    (Works for rows that run left-to-right in the image.)"""
+def get_direction(row):
+    """"horizontal" (stalls side by side, left to right) or "vertical"
+    (stalls stacked, top to bottom). No "direction" in the JSON = horizontal."""
+    return row.get("direction", "horizontal")
+
+
+def order_corners(corners, direction="horizontal"):
+    """Put 4 corners in TL, TR, BR, BL order, whatever order they were typed in."""
+    if direction == "vertical":
+        pts = sorted(corners, key=lambda p: p[0])      # sort by x
+        left = sorted(pts[:2], key=lambda p: p[1])     # left two, top to bottom
+        right = sorted(pts[2:], key=lambda p: p[1])    # right two, top to bottom
+        return [left[0], right[0], right[1], left[1]]
     pts = sorted(corners, key=lambda p: p[1])          # sort by y
     top = sorted(pts[:2], key=lambda p: p[0])          # top two, left to right
     bottom = sorted(pts[2:], key=lambda p: p[0])       # bottom two, left to right
     return [top[0], top[1], bottom[1], bottom[0]]
 
 
+def lerp(p, q, f):
+    """The point f of the way from p to q (f=0 is p, f=1 is q)."""
+    return (p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f)
+
+
 def split_row(row):
     """Yield (spot number, 4 corners) for every spot in a row, skipped ones too.
-    Works for straight and slanted rows: splits the top and bottom edges."""
-    tl, tr, br, bl = order_corners(row["corners"])
+    Horizontal rows split the top and bottom edges (spots numbered left to right).
+    Vertical rows split the left and right edges (spots numbered top to bottom).
+    Works for slanted rows too."""
+    direction = get_direction(row)
+    tl, tr, br, bl = order_corners(row["corners"], direction)
     n = row["spots"]
     for i in range(n):
         a, b = i / n, (i + 1) / n
-        top1 = (tl[0] + (tr[0] - tl[0]) * a, tl[1] + (tr[1] - tl[1]) * a)
-        top2 = (tl[0] + (tr[0] - tl[0]) * b, tl[1] + (tr[1] - tl[1]) * b)
-        bot2 = (bl[0] + (br[0] - bl[0]) * b, bl[1] + (br[1] - bl[1]) * b)
-        bot1 = (bl[0] + (br[0] - bl[0]) * a, bl[1] + (br[1] - bl[1]) * a)
-        yield i, [top1, top2, bot2, bot1]
+        if direction == "vertical":
+            yield i, [lerp(tl, bl, a), lerp(tr, br, a), lerp(tr, br, b), lerp(tl, bl, b)]
+        else:
+            yield i, [lerp(tl, tr, a), lerp(tl, tr, b), lerp(bl, br, b), lerp(bl, br, a)]
 
 
 def lot_images(lot):
@@ -86,7 +104,7 @@ for snap in lot_images(lot):
         # image offset + this row's own offset (if it has one)
         rdx, rdy = row.get("offset", [0, 0])
         total_offset = [offset[0] + rdx, offset[1] + rdy]
-        row = dict(row, corners=shifted(order_corners(row["corners"]), total_offset))
+        row = dict(row, corners=shifted(order_corners(row["corners"], get_direction(row)), total_offset))
         for i, corners in split_row(row):
             pts = np.array(corners, np.int32)
             if i in row.get("skip", []):
@@ -105,5 +123,10 @@ for snap in lot_images(lot):
     print(f"{lot['name']} [{snap['label']}]: {len(rows)} rows, {total} spots, "
           f"image offset {offset} -> {out.name}")
     for row in rows:
+        extras = []
+        if get_direction(row) == "vertical":
+            extras.append("vertical")
         if "offset" in row:
-            print(f"   {row['id']} offset {row['offset']}")
+            extras.append(f"offset {row['offset']}")
+        if extras:
+            print(f"   {row['id']}: {', '.join(extras)}")
