@@ -1,4 +1,5 @@
 # draw_zones.py : check a lot's map before counting
+# used to draw the corners of every row for lot_directory and so its accurate when the processor runs over the clean images
 # Draws every row (blue), every spot (yellow) and skipped spots (red X)
 # Rows can be "direction": "vertical"; no direction means horizontal.
 # from lot_directory.json onto the lot's image. No YOLO needed.

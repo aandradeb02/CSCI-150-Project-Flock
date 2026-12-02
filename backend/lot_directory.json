@@ -387,7 +387,7 @@
     "category": "Staff",
     "images": [
         {"file": "staff_p30(1).jpg", "label": "1"},
-        {"file": "staff_p30(2).jpg", "label": "2"}],
+        {"file": "staff_p30(2).jpg", "label": "2", "offset": [0, -40]}],
     "rows": [
         {
             "id": "zone1",
