@@ -228,8 +228,8 @@
     "name": "P16 Staff Lot",
     "category": "Staff",
     "images": [
-        {"file": "staff_p16(1).jpg", "label": "1", "offset": [0, -50]},
-        {"file": "staff_p16(2).jpg", "label": "2"}
+        {"file": "staff_p16_1.jpg", "label": "1", "offset": [0, -50]},
+        {"file": "staff_p16_2.jpg", "label": "2"}
         ],
     "rows": [
         {
@@ -254,8 +254,8 @@
     "name": "P18 Staff Lot",
     "category": "Staff",
     "images": [
-        {"file": "staff_p18(1).jpg", "label": "1", "offset": [21,15]},
-        {"file": "staff_p18(2).jpg", "label": "2"}
+        {"file": "staff_p18_1.jpg", "label": "1", "offset": [21,15]},
+        {"file": "staff_p18_2.jpg", "label": "2"}
         ],
     "rows": [
         {
@@ -386,8 +386,8 @@
     "name": "P30 Staff Lot",
     "category": "Staff",
     "images": [
-        {"file": "staff_p30(1).jpg", "label": "1"},
-        {"file": "staff_p30(2).jpg", "label": "2", "offset": [0, -40]}],
+        {"file": "staff_p30_1.jpg", "label": "1"},
+        {"file": "staff_p30_2.jpg", "label": "2", "offset": [0, -40]}],
     "rows": [
         {
             "id": "zone1",
@@ -445,8 +445,8 @@
     "name": "P31 Staff Lot",
     "category": "Staff",
     "images": [
-        {"file": "staff_p31(1).jpg", "label": "1"},
-        {"file": "staff_p31(2).jpg", "label": "2"}
+        {"file": "staff_p31_1.jpg", "label": "1"},
+        {"file": "staff_p31_2.jpg", "label": "2"}
         ],
     "rows": [
         {
@@ -878,8 +878,8 @@
     "name": "P15 Student Lot",
     "category": "Student",
     "images": [
-        {"file": "student_p15(1).jpg", "label": "1"},
-        {"file": "student_p15(2).jpg", "label": "2"}
+        {"file": "student_p15_1.jpg", "label": "1"},
+        {"file": "student_p15_2.jpg", "label": "2"}
         ],
      "rows": [
         {
@@ -949,8 +949,8 @@
     "name": "P20 Student Lot",
     "category": "Student",
      "images": [
-        {"file": "student_p20(1).jpg", "label": "1"},
-        {"file": "student_p20(2).jpg", "label": "2"}],
+        {"file": "student_p20_1.jpg", "label": "1"},
+        {"file": "student_p20_2.jpg", "label": "2"}],
        "rows": [
         {
             "id": "zone1",
