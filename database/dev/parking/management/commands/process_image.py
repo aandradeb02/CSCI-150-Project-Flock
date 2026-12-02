@@ -24,7 +24,7 @@ class Command(BaseCommand):
         parser.add_argument("--lot", required=True,
                             help="lot name; use a campus code like P20 so it shows on the map")
         parser.add_argument("--total", type=int,
-                            help="total spaces in the image (required for a new lot)")
+                            help="only for lots NOT in lot_directory.json")
         parser.add_argument("--permit", default="student")
 
     def handle(self, *args, **opts):
@@ -33,20 +33,28 @@ class Command(BaseCommand):
         if not image.exists():
             raise CommandError(f"Image not found: {image}")
 
+        sys.path.insert(0, str(backend))
+        from processor_v2 import count_available, count_lot, load_lot
+
+        # lot is mapped in lot_directory.json use count_lot (zones), not mapped use old way. count every car subtract from total
+        if load_lot(opts["lot"]) is not None:
+            result = count_lot(image, opts["lot"])
+            total = result["total_spaces"] # json houses total spaces
+        else:
+            lot_check = ParkingLot.objects.filter(name__iexact=opts["lot"]).first()
+            total = opts ["total"] or (lot_check.total_spaces if lot_check else None)
+            if not total:
+                raise CommandError(f"{opts['lot']} is not in lot_directory.json and no --total was passed.")
+            result = count_available(image, total)
+
         lot = ParkingLot.objects.filter(name__iexact=opts["lot"]).first()
         if lot is None:
-            if not opts["total"]:
-                raise CommandError("New lot: pass --total with the number of spaces.")
-            lot = ParkingLot.objects.create(name=opts["lot"], permit_type=opts["permit"],
-                                            total_spaces=opts["total"])
-        elif opts["total"] and opts["total"] != lot.total_spaces:
-            lot.total_spaces = opts["total"]
+            lot = parking.models.ParkingLot.objects.create(name=opts["lot"], permit_type=opts["permit"],
+                                                           total_spaces=total)
+        elif lot.total_spaces != total:
+            lot.total_spaces = total
             lot.save(update_fields=["total_spaces"])
-
-        sys.path.insert(0, str(backend))
-        from processor_v2 import count_available
-        result = count_available(image, lot.total_spaces)
-
+            
         AvailabilityRecord.objects.create(
             parking_lot=lot,
             available_spaces=result["available"],
