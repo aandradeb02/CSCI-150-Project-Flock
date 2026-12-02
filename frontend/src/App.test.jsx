@@ -378,3 +378,122 @@ describe('App: demo controls', () => {
     expect(screen.getByRole('button', { name: 'Refresh' })).toBeEnabled();
   });
 });
+
+describe('App: favorite parking lot', () => {
+  beforeEach(() => {
+    localStorage.removeItem('flocklite_favorite_lot');
+  });
+
+  it('moves a favorited lot to the top of the list', async () => {
+    await renderApp();
+
+    const favoriteLot = INITIAL_LOTS[1];
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: `Favorite ${favoriteLot.name}`
+      })
+    );
+
+    const cards = document.querySelectorAll('.lot-cards .lot-card');
+
+    expect(cards[0]).toHaveAttribute(
+      'data-lot-id',
+      favoriteLot.id
+    );
+  });
+
+  it('switches favorites and removes the selected favorite', async () => {
+    await renderApp();
+
+    const firstLot = INITIAL_LOTS[1];
+    const secondLot = INITIAL_LOTS[2];
+
+    //favorite the first lot
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: `Favorite ${firstLot.name}`
+      })
+    );
+
+    //switch the favorite to another lot
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: `Favorite ${secondLot.name}`
+      })
+    );
+
+    //check that the second lot moved to the top
+    const cards = document.querySelectorAll('.lot-cards .lot-card');
+
+    expect(cards[0]).toHaveAttribute(
+      'data-lot-id',
+      secondLot.id
+    );
+
+    //remove the favorite
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: `Remove ${secondLot.name} from favorites`
+      })
+    );
+
+    //check that the favorite was removed from browser storage
+    expect(localStorage.getItem('flocklite_favorite_lot')).toBeNull();
+  });
+
+  it('restores a saved favorite when the app loads', async () => {
+    const favoriteLot = INITIAL_LOTS[1];
+
+    //simulate a favorite saved from an earlier visit
+    localStorage.setItem(
+      'flocklite_favorite_lot',
+      favoriteLot.id
+    );
+
+    //load the application
+    await renderApp();
+
+    //check that the saved favorite appears first
+    const cards = document.querySelectorAll('.lot-cards .lot-card');
+
+    expect(cards[0]).toHaveAttribute(
+      'data-lot-id',
+      favoriteLot.id
+    );
+
+    //check that the favorite button is selected
+    expect(
+      screen.getByRole('button', {
+        name: `Remove ${favoriteLot.name} from favorites`
+      })
+    ).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('does not open the forecast when clicking the favorite star', async () => {
+    await renderApp();
+
+    const favoriteLot = INITIAL_LOTS[1];
+
+    //click the favorite star
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: `Favorite ${favoriteLot.name}`
+      })
+    );
+
+    //check that the forecast did not open
+    expect(
+      screen.queryByRole('heading', {
+        name: `${favoriteLot.name} Forecast`
+      })
+    ).not.toBeInTheDocument();
+
+    //check that the lot list is still visible
+    expect(
+      screen.getByRole('heading', {
+        name: 'Lot Occupancy Status'
+      })
+    ).toBeInTheDocument();
+  });
+});

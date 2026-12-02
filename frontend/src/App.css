@@ -194,6 +194,32 @@ body {
   padding-right: 0.25rem;
 }
 
+
+.lot-card-wrapper {
+  position: relative;
+}
+
+.lot-card-wrapper:has(.favorite-btn) .lot-card-top {
+  padding-right: 2.5rem;
+}
+
+.lot-card-wrapper .favorite-btn {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  background: transparent;
+  border: none;
+  padding: 0.2rem;
+  cursor: pointer;
+}
+
+.lot-card-wrapper .favorite-btn:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+
 .lot-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
