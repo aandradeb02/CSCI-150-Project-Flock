@@ -15,6 +15,7 @@ zonecheck.png
 backend/zone_check_*.png
 zone_check_*.png
 zones_*.png
+backend/images/uploads/
 
 
 # Logs

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, Shield, User } from 'lucide-react';
+import { Menu, X, Shield, User, Flame } from 'lucide-react';
 
 const PERMIT_OPTIONS = [
   { id: 'All', label: 'All Lots' },
@@ -7,9 +7,16 @@ const PERMIT_OPTIONS = [
   { id: 'Staff', label: 'Yellow (Staff)' }
 ];
 
-// Permit filter chips, account, and admin buttons, shared by the desktop bar and the mobile menu.
-// onAction runs after any choice so the mobile menu can close itself.
-function NavOptions({ permitFilter, onPermitChange, currentUser, onOpenAccount, onOpenAdmin, onAction = () => {} }) {
+function NavOptions({
+  permitFilter,
+  onPermitChange,
+  currentUser,
+  onOpenAccount,
+  onOpenAdmin,
+  showHeatZones,
+  onToggleHeatZones,
+  onAction = () => {}
+}) {
   const run = (fn) => () => {
     fn();
     onAction();
@@ -17,88 +24,156 @@ function NavOptions({ permitFilter, onPermitChange, currentUser, onOpenAccount, 
 
   return (
     <>
-      {/* Permit Type Filter (Green Student vs Yellow Staff) */}
-      <div className="permit-filter" role="group" aria-label="Permit Filter">
+      <div className="nav-actions fs-nav-actions">
+        {onToggleHeatZones && (
+          <button
+            type="button"
+            className={`btn btn-outline fs-action ${showHeatZones ? 'active' : ''}`}
+            aria-pressed={Boolean(showHeatZones)}
+            onClick={run(onToggleHeatZones)}
+          >
+            <Flame size={18} />
+            {showHeatZones ? 'Hide Heat Zones' : 'Show Heat Zones'}
+          </button>
+        )}
+
+        <button
+          type="button"
+          className="btn btn-outline fs-action"
+          onClick={run(onOpenAccount)}
+        >
+          <User size={18} />
+          {currentUser ? currentUser.username : 'Account'}
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-outline fs-action"
+          onClick={run(onOpenAdmin)}
+        >
+          <Shield size={18} />
+          Admin
+        </button>
+      </div>
+
+      <div
+        className="permit-filter fs-permit-filter"
+        role="group"
+        aria-label="Permit Filter"
+      >
         <span className="filter-label">Permit:</span>
+
         {PERMIT_OPTIONS.map((item) => (
           <button
+            type="button"
             key={item.id}
-            className={`chip ${permitFilter === item.id ? 'active' : ''}`}
+            className={`chip fs-chip ${permitFilter === item.id ? 'active' : ''}`}
+            aria-pressed={permitFilter === item.id}
             onClick={run(() => onPermitChange(item.id))}
           >
             {item.label}
           </button>
         ))}
       </div>
-
-      <div className="nav-actions">
-        <button className="btn btn-outline" onClick={run(onOpenAccount)}>
-          <User size={16} />
-          {currentUser ? currentUser.username : 'Account'}
-        </button>
-
-        <button className="btn btn-outline" onClick={run(onOpenAdmin)}>
-          <Shield size={16} /> Admin
-        </button>
-      </div>
     </>
   );
 }
 
-// Top Navigation Bar: inline options on desktop, hamburger slide-out menu on mobile
-export default function Navbar({ isMobile, ...options }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  // Rotating to landscape drops the menu, so it doesn't reappear when rotating back
-  if (!isMobile && menuOpen) setMenuOpen(false);
+function FresnoBrand({ compact = false }) {
+  return (
+    <div className="fs-brand">
+      <div className="fs-wordmark">
+        FRESNO STATE
+      </div>
 
-  // Escape closes the menu. Capture phase, so it runs (and claims the key) before the forecast panel's listener.
+      <div className="fs-brand-copy">
+        <h1>
+          {compact
+            ? 'Fresno State Parking'
+            : 'Fresno State Parking Lot Occupancy'}
+        </h1>
+
+        {!compact && (
+          <p className="fs-subtitle">
+            Real-Time Aerial Telemetry • Status Bars Show % Full
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function Navbar({
+  isMobile,
+  showHeatZones,
+  onToggleHeatZones,
+  ...options
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isMobile) {
+      setMenuOpen(false);
+    }
+  }, [isMobile]);
+
   useEffect(() => {
     if (!menuOpen) return undefined;
+
     const handleKeyDown = (e) => {
-      if (e.key !== 'Escape') return;
-      e.preventDefault();
-      setMenuOpen(false);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setMenuOpen(false);
+      }
     };
+
     window.addEventListener('keydown', handleKeyDown, true);
-    return () => window.removeEventListener('keydown', handleKeyDown, true);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown, true);
+    };
   }, [menuOpen]);
 
   if (!isMobile) {
     return (
-      <header className="navbar">
-        <div className="brand">
-          <span className="brand-badge">FlockLite</span>
-          <div>
-            <h1>Fresno State Parking Lot Occupancy</h1>
-            <span className="subtitle">Real-Time Aerial Telemetry • Status Bars Show % Full</span>
-          </div>
+      <header className="navbar fs-navbar">
+        <div className="fs-header-top">
+          <FresnoBrand />
         </div>
-        <NavOptions {...options} />
+
+        <nav className="fs-header-bottom" aria-label="Main navigation">
+          <NavOptions
+            {...options}
+            showHeatZones={showHeatZones}
+            onToggleHeatZones={onToggleHeatZones}
+          />
+        </nav>
       </header>
     );
   }
 
   return (
-    <header className="navbar mobile">
-      <div className="brand">
-        <span className="brand-badge">FlockLite</span>
-        <h1>Fresno State Parking</h1>
-      </div>
+    <header className="navbar mobile fs-navbar fs-navbar-mobile">
+      <div className="fs-mobile-header">
+        <FresnoBrand compact />
 
-      <button
-        className="icon-btn"
-        aria-label="Open menu"
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen(true)}
-      >
-        <Menu size={22} />
-      </button>
+        <button
+          type="button"
+          className="icon-btn fs-menu-toggle"
+          aria-label="Open menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(true)}
+        >
+          <Menu size={22} />
+        </button>
+      </div>
 
       <div
         className={`menu-backdrop ${menuOpen ? 'open' : ''}`}
         onClick={() => setMenuOpen(false)}
         aria-hidden="true"
       />
+
       <nav
         className={`mobile-menu ${menuOpen ? 'open' : ''}`}
         aria-label="Main menu"
@@ -106,12 +181,22 @@ export default function Navbar({ isMobile, ...options }) {
         inert={!menuOpen}
       >
         <div className="mobile-menu-header">
-          <span className="brand-badge">FlockLite</span>
-          <button className="icon-btn" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+          <strong>Parking Navigation</strong>
+
+          <button
+            type="button"
+            className="icon-btn fs-menu-toggle"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          >
             <X size={22} />
           </button>
         </div>
-        <NavOptions {...options} onAction={() => setMenuOpen(false)} />
+
+        <NavOptions
+          {...options}
+          onAction={() => setMenuOpen(false)}
+        />
       </nav>
     </header>
   );

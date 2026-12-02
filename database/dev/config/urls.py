@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, re_path
-from parking.views import parking_lots
+from parking.views import parking_lots, upload_lot_image
 from accounts.views import signup_view, login_view
 
 urlpatterns = [
@@ -24,6 +24,7 @@ urlpatterns = [
     re_path(r'^api/lots/?$', parking_lots, name='parking_lots_api'),
     path('api/lots/', parking_lots),
     path('api/lots', parking_lots),
+    path('api/lots/upload/', upload_lot_image, name='upload_lot_image'),
 
     # New endpoints for account management
     path('api/accounts/signup/', signup_view, name='signup'),
