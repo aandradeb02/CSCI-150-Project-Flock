@@ -1,14 +1,29 @@
+import { useMemo } from 'react';
 import CampusMapBase from './CampusMapBase';
+import LotSkeleton from './LotSkeleton';
 import { getLotLabelLayout } from '../services/lotLabelLayout';
 import { isLotUpdating, getMapPolygonColor } from '../services/lotStatus';
-import { MAP_WIDTH, MAP_HEIGHT } from '../services/mapView';
+import { MAP_WIDTH, MAP_HEIGHT, FULL_VIEW_BOX, LOT_ZOOM, getFocusViewBox } from '../services/mapView';
 import { getLotHeatZone } from '../services/lotHeatZone';
+import { hasLotSkeleton, fitSkeletonToLot } from '../services/lotSkeleton';
+import useLotSkeleton from '../hooks/useLotSkeleton';
+import useAnimatedViewBox from '../hooks/useAnimatedViewBox';
 
 // Interactive lot polygon with its code and status labels.
 // Heat zones fill the lot, leaving the permit color on the outline.
-function MapLot({ lot, onSelectLot, selected, showHeatZones }) {
+// With a skeleton (selected lot that has one), draws the stall layout instead.
+function MapLot({ lot, onSelectLot, selected, showHeatZones, skeleton }) {
   const polyColor = getMapPolygonColor(lot);
   const heatColor = showHeatZones ? getLotHeatZone(lot).color : null;
+
+  if (skeleton) {
+    return (
+      <g className={`map-lot-group ${selected ? 'selected' : ''}`} onClick={() => onSelectLot(lot)}>
+        <LotSkeleton skeleton={skeleton} outlineColor={polyColor} stallColor={heatColor ?? polyColor} />
+      </g>
+    );
+  }
+
   const isUpdating = isLotUpdating(lot);
   const { points, label } = lot.coordinates;
   const layout = getLotLabelLayout(lot.coordinates);
@@ -58,7 +73,16 @@ function MapLot({ lot, onSelectLot, selected, showHeatZones }) {
 }
 
 // Campus SVG with the interactive lot polygons; selectedLotId outlines one lot and dims the rest.
-export function CampusMapSvg({ lots, onSelectLot, selectedLotId = null, showHeatZones = false, viewBox = `0 0 ${MAP_WIDTH} ${MAP_HEIGHT}` }) {
+// With showSkeletons, the selected lot shows its skeleton once loaded, if it has one (desktop map only for now).
+export function CampusMapSvg({ lots, onSelectLot, selectedLotId = null, showHeatZones = false, showSkeletons = false, viewBox = FULL_VIEW_BOX }) {
+  const selectedLot = lots.find((lot) => lot.id === selectedLotId);
+  const skeleton = useLotSkeleton(showSkeletons ? selectedLot?.code : undefined);
+  const selectedPoints = selectedLot?.coordinates?.points;
+  const fittedSkeleton = useMemo(
+    () => (skeleton && selectedPoints ? fitSkeletonToLot(skeleton, selectedPoints) : null),
+    [skeleton, selectedPoints]
+  );
+
   return (
     <svg
       viewBox={viewBox}
@@ -79,6 +103,7 @@ export function CampusMapSvg({ lots, onSelectLot, selectedLotId = null, showHeat
             onSelectLot={onSelectLot}
             selected={lot.id === selectedLotId}
             showHeatZones={showHeatZones}
+            skeleton={lot.id === selectedLotId ? fittedSkeleton : null}
           />
         );
       })}
@@ -87,14 +112,23 @@ export function CampusMapSvg({ lots, onSelectLot, selectedLotId = null, showHeat
 }
 
 // Right Column: Customized Fresno State Static Parking Map
+// Selecting a lot that has a skeleton zooms the map in on it; deselecting zooms back out.
 export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZones }) {
+  const selectedLot = lots.find((lot) => lot.id === selectedLotId);
+  const zoomLot = selectedLot?.coordinates && hasLotSkeleton(selectedLot.code) ? selectedLot : null;
+  const viewBox = useAnimatedViewBox(
+    zoomLot ? getFocusViewBox(zoomLot, MAP_WIDTH / MAP_HEIGHT, LOT_ZOOM) : FULL_VIEW_BOX
+  );
+
   return (
     <section className="panel map-panel">
       <div className="panel-header">
         <div>
           <h2>Fresno State Campus Parking Map</h2>
           <p className="muted">
-            Click any highlighted lot on the map to view its occupancy forecast
+            {zoomLot
+              ? `Showing the ${zoomLot.code} layout. Close its forecast to see the whole campus.`
+              : 'Click any highlighted lot on the map to view its occupancy forecast'}
           </p>
         </div>
       </div>
@@ -120,6 +154,8 @@ export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZo
           onSelectLot={onSelectLot}
           selectedLotId={selectedLotId}
           showHeatZones={showHeatZones}
+          showSkeletons
+          viewBox={viewBox}
         />
       </div>
     </section>
