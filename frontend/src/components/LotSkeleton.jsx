@@ -6,10 +6,13 @@ const ENTRANCE_RADIUS = 1.6;
 
 export default function LotSkeleton({ skeleton, outlineColor, stallColor }) {
   return (
-    <g className="lot-skeleton" style={{ '--permit-color': outlineColor, '--stall-color': stallColor }}>
+    <g className={`lot-skeleton${skeleton.markings?.length ? ' has-markings' : ''}`} style={{ '--permit-color': outlineColor, '--stall-color': stallColor }}>
       <polygon className="lot-outline" points={toAttr(skeleton.outline)} />
       {skeleton.islands.map((points, i) => (
         <polygon key={`island-${i}`} className="island" points={toAttr(points)} />
+      ))}
+      {skeleton.noParking?.map((points, i) => (
+        <polygon key={`no-parking-${i}`} className="no-parking" points={toAttr(points)} />
       ))}
       {skeleton.aisles.map((points, i) => (
         <polyline key={`aisle-${i}`} className="aisle" points={toAttr(points)} />
@@ -29,6 +32,18 @@ export default function LotSkeleton({ skeleton, outlineColor, stallColor }) {
           ))}
         </g>
       ))}
+      {skeleton.markings?.length > 0 && (
+        <g className="markings">
+          {skeleton.markings.map((marking, i) => (
+            <path
+              key={`marking-${i}`}
+              className="stall-lines"
+              data-row={marking.row}
+              d={marking.steps.map(([cmd, x, y]) => `${cmd}${x} ${y}`).join('')}
+            />
+          ))}
+        </g>
+      )}
       {skeleton.entrances.map((entrance, i) => (
         <circle key={`entrance-${i}`} className="entrance" cx={entrance.x} cy={entrance.y} r={ENTRANCE_RADIUS} />
       ))}

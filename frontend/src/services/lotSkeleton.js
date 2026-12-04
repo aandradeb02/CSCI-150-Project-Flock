@@ -39,6 +39,16 @@ function toPoints(attr) {
   return points;
 }
 
+// "M1 2L3 4" -> [['M', 1, 2], ['L', 3, 4]]. Stall-line paths only use absolute M and L.
+function toPathSteps(d) {
+  const steps = [];
+  for (const [, cmd, args] of (d || '').matchAll(/([ML])([^ML]*)/g)) {
+    const nums = args.trim().split(/[\s,]+/).filter(Boolean).map(Number);
+    for (let i = 0; i + 1 < nums.length; i += 2) steps.push([i === 0 ? cmd : 'L', nums[i], nums[i + 1]]);
+  }
+  return steps;
+}
+
 // Reads the skeleton SVG into plain data in the source image's pixel coordinates.
 export function parseLotSkeleton(svgText) {
   const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
@@ -54,6 +64,7 @@ export function parseLotSkeleton(svgText) {
     lot: doc.documentElement.getAttribute('data-lot'),
     outline: toPoints(outline.getAttribute('points')),
     islands: pointsOf('#islands .island'),
+    noParking: pointsOf('#islands .no-parking'),
     aisles: pointsOf('#aisles .aisle'),
     arrows: pointsOf('#aisles .aisle-arrow'),
     rows: all('#rows .stall-row').map((row) => ({
@@ -65,6 +76,11 @@ export function parseLotSkeleton(svgText) {
         skip: stall.classList.contains('skip'),
         ada: stall.classList.contains('ada')
       }))
+    })),
+    // Optional painted stall lines, one path per row (open on the aisle side).
+    markings: all('#markings .stall-lines').map((el) => ({
+      row: el.getAttribute('data-row'),
+      steps: toPathSteps(el.getAttribute('d'))
     })),
     entrances: all('#entrances .entrance').map((el) => ({
       x: Number(el.getAttribute('cx')),
@@ -95,11 +111,16 @@ export function fitSkeletonToLot(skeleton, lotPoints) {
     ...skeleton,
     outline: skeleton.outline.map(toMap),
     islands: mapEach(skeleton.islands),
+    noParking: mapEach(skeleton.noParking ?? []),
     aisles: mapEach(skeleton.aisles),
     arrows: mapEach(skeleton.arrows),
     rows: skeleton.rows.map((row) => ({
       ...row,
       stalls: row.stalls.map((stall) => ({ ...stall, points: stall.points.map(toMap) }))
+    })),
+    markings: (skeleton.markings ?? []).map((marking) => ({
+      ...marking,
+      steps: marking.steps.map(([cmd, x, y]) => [cmd, ...toMap([x, y])])
     })),
     entrances: skeleton.entrances.map((entrance) => {
       const [x, y] = toMap([entrance.x, entrance.y]);
