@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import CampusMap, { CampusMapSvg } from './CampusMap';
+import { loadLotSkeleton } from '../services/lotSkeleton';
 
 const COORDINATES = {
   points: [[100, 100], [200, 100], [200, 200], [100, 200]],
@@ -149,6 +150,13 @@ describe('CampusMap: lot skeletons', () => {
   it('keeps the whole map and the normal polygon for a selected lot without a skeleton', () => {
     const { container } = render(<CampusMap lots={[STUDENT_LOT]} onSelectLot={() => {}} selectedLotId="lot-a" />);
     expect(viewBoxOf(container)).toBe('0 0 1000 612');
+    expect(container.querySelector('.lot-skeleton')).toBeNull();
+    expect(container.querySelector('.map-lot-group.selected .lot-shape')).not.toBeNull();
+  });
+
+  it('leaves skeletons off the shared map unless asked (the mobile mini-map)', async () => {
+    const { container } = render(<CampusMapSvg lots={[P20_LOT]} onSelectLot={() => {}} selectedLotId="lot-p20" />);
+    await loadLotSkeleton('P20');
     expect(container.querySelector('.lot-skeleton')).toBeNull();
     expect(container.querySelector('.map-lot-group.selected .lot-shape')).not.toBeNull();
   });

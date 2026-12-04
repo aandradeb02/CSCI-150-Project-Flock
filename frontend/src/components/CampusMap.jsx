@@ -73,10 +73,10 @@ function MapLot({ lot, onSelectLot, selected, showHeatZones, skeleton }) {
 }
 
 // Campus SVG with the interactive lot polygons; selectedLotId outlines one lot and dims the rest.
-// The selected lot shows its skeleton once loaded, if it has one.
-export function CampusMapSvg({ lots, onSelectLot, selectedLotId = null, showHeatZones = false, viewBox = FULL_VIEW_BOX }) {
+// With showSkeletons, the selected lot shows its skeleton once loaded, if it has one (desktop map only for now).
+export function CampusMapSvg({ lots, onSelectLot, selectedLotId = null, showHeatZones = false, showSkeletons = false, viewBox = FULL_VIEW_BOX }) {
   const selectedLot = lots.find((lot) => lot.id === selectedLotId);
-  const skeleton = useLotSkeleton(selectedLot?.code);
+  const skeleton = useLotSkeleton(showSkeletons ? selectedLot?.code : undefined);
   const selectedPoints = selectedLot?.coordinates?.points;
   const fittedSkeleton = useMemo(
     () => (skeleton && selectedPoints ? fitSkeletonToLot(skeleton, selectedPoints) : null),
@@ -154,6 +154,7 @@ export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZo
           onSelectLot={onSelectLot}
           selectedLotId={selectedLotId}
           showHeatZones={showHeatZones}
+          showSkeletons
           viewBox={viewBox}
         />
       </div>
