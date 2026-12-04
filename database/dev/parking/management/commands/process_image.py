@@ -49,7 +49,7 @@ class Command(BaseCommand):
 
         lot = ParkingLot.objects.filter(name__iexact=opts["lot"]).first()
         if lot is None:
-            lot = parking.models.ParkingLot.objects.create(name=opts["lot"], permit_type=opts["permit"],
+            lot = ParkingLot.objects.create(name=opts["lot"], permit_type=opts["permit"],
                                                            total_spaces=total)
         elif lot.total_spaces != total:
             lot.total_spaces = total
