@@ -38,6 +38,14 @@ describe('getFocusViewBox', () => {
     expect(y + h).toBeLessThanOrEqual(MAP_HEIGHT);
   });
 
+  it('zooms tighter with a smaller padding and minimum width', () => {
+    const lot = lotAt([[100, 100], [300, 100], [300, 180], [100, 180]]);
+    const [, , w] = parse(getFocusViewBox(lot, 2, { padding: 1.3, minWidth: 120 }));
+    const [, , defaultW] = parse(getFocusViewBox(lot, 2));
+    expect(w).toBeCloseTo(260);
+    expect(w).toBeLessThan(defaultW);
+  });
+
   it('rounds each value to one decimal place', () => {
     const values = parse(getFocusViewBox(lotAt([[100.123, 100.456], [140.789, 100.456], [140.789, 120.333]])));
     values.forEach((v) => expect(Math.round(v * 10) / 10).toBe(v));

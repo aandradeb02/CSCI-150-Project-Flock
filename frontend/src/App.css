@@ -872,6 +872,61 @@ body {
   opacity: 0.45;
 }
 
+/* Lot skeleton: the selected lot's stall layout. Strokes stay the same on-screen width at any zoom. */
+.lot-skeleton * {
+  vector-effect: non-scaling-stroke;
+}
+
+.lot-skeleton .lot-outline {
+  fill: #1e293b;
+  stroke: var(--permit-color);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.lot-skeleton .island {
+  fill: #14532d;
+  stroke: #166534;
+  stroke-width: 0.5;
+}
+
+.lot-skeleton .aisle {
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+  stroke-linecap: round;
+}
+
+.lot-skeleton .aisle-arrow {
+  fill: #64748b;
+}
+
+.lot-skeleton .stall {
+  fill: var(--stall-color);
+  fill-opacity: 0.35;
+  stroke: #e2e8f0;
+  stroke-opacity: 0.7;
+  stroke-width: 0.6;
+}
+
+.lot-skeleton .stall.skip {
+  fill: none;
+  stroke: #64748b;
+  stroke-dasharray: 1 1;
+}
+
+.lot-skeleton .stall.ada {
+  fill: #2563eb;
+  fill-opacity: 0.5;
+}
+
+.lot-skeleton .entrance {
+  fill: #f8fafc;
+  stroke: #0b1120;
+  stroke-width: 1.5;
+}
+
 .heat-zone-view {
   display: flex;
   flex-wrap: wrap;

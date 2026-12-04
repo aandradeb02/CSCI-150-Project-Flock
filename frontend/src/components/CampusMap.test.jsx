@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import CampusMap, { CampusMapSvg } from './CampusMap';
 
@@ -104,5 +104,60 @@ describe('CampusMapSvg', () => {
     const { container } = render(<CampusMapSvg lots={[STUDENT_LOT]} onSelectLot={onSelectLot} />);
     await userEvent.click(container.querySelector('.map-lot-group'));
     expect(onSelectLot).toHaveBeenCalledWith(STUDENT_LOT);
+  });
+});
+
+describe('CampusMap: lot skeletons', () => {
+  // P20 has a skeleton in src/assets/lot-skeletons/; PA (above) does not.
+  const P20_LOT = {
+    id: 'lot-p20',
+    code: 'P20',
+    permitType: 'Student',
+    percentFull: 40,
+    status: 'OK',
+    coordinates: { points: [[365, 71], [276, 71], [275, 15], [155, 15], [155, 101], [365, 101]], label: { x: 215, y: 58 } }
+  };
+  const viewBoxOf = (container) => container.querySelector('svg').getAttribute('viewBox');
+
+  it('zooms in on a selected lot that has a skeleton and draws its stalls instead of the labels', async () => {
+    const { container } = render(<CampusMap lots={[P20_LOT, STAFF_LOT]} onSelectLot={() => {}} selectedLotId="lot-p20" />);
+    const skeleton = await waitFor(() => {
+      const el = container.querySelector('.map-lot-group.selected .lot-skeleton');
+      expect(el).not.toBeNull();
+      return el;
+    });
+    expect(skeleton.querySelectorAll('.stall').length).toBeGreaterThan(0);
+    expect(container.querySelector('.map-lot-group.selected text')).toBeNull();
+    await waitFor(() => expect(viewBoxOf(container)).not.toBe('0 0 1000 612'));
+    expect(container).toHaveTextContent('Showing the P20 layout');
+  });
+
+  it('fits the skeleton outline onto the lot polygon', async () => {
+    const { container } = render(<CampusMap lots={[P20_LOT]} onSelectLot={() => {}} selectedLotId="lot-p20" />);
+    const outline = await waitFor(() => {
+      const el = container.querySelector('.lot-skeleton .lot-outline');
+      expect(el).not.toBeNull();
+      return el;
+    });
+    const points = outline.getAttribute('points').split(' ').map((p) => p.split(',').map(Number));
+    expect(Math.min(...points.map(([x]) => x))).toBeCloseTo(155);
+    expect(Math.max(...points.map(([x]) => x))).toBeCloseTo(365);
+    expect(Math.min(...points.map(([, y]) => y))).toBeCloseTo(15);
+    expect(Math.max(...points.map(([, y]) => y))).toBeCloseTo(101);
+  });
+
+  it('keeps the whole map and the normal polygon for a selected lot without a skeleton', () => {
+    const { container } = render(<CampusMap lots={[STUDENT_LOT]} onSelectLot={() => {}} selectedLotId="lot-a" />);
+    expect(viewBoxOf(container)).toBe('0 0 1000 612');
+    expect(container.querySelector('.lot-skeleton')).toBeNull();
+    expect(container.querySelector('.map-lot-group.selected .lot-shape')).not.toBeNull();
+  });
+
+  it('zooms back out when the lot is deselected', async () => {
+    const { container, rerender } = render(<CampusMap lots={[P20_LOT]} onSelectLot={() => {}} selectedLotId="lot-p20" />);
+    await waitFor(() => expect(viewBoxOf(container)).not.toBe('0 0 1000 612'));
+    rerender(<CampusMap lots={[P20_LOT]} onSelectLot={() => {}} selectedLotId={null} />);
+    await waitFor(() => expect(viewBoxOf(container)).toBe('0 0 1000 612'));
+    expect(container.querySelector('.lot-skeleton')).toBeNull();
   });
 });
