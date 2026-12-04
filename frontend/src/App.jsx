@@ -24,6 +24,9 @@ export default function App() {
   // User Preferences & Filtering
   const [permitFilter, setPermitFilter] = useState(() => loadSavedUser()?.permitType || 'All');
   const [currentUser, setCurrentUser] = useState(loadSavedUser);
+  const [favoriteLotId, setFavoriteLotId] = useState(() => {
+    return localStorage.getItem('flocklite_favorite_lot') || null;
+  });
 
   // View States: split list + map on desktop, list only on mobile (portrait screens)
   const isMobile = useIsMobile();
@@ -31,6 +34,14 @@ export default function App() {
   const [showHeatZones, setShowHeatZones] = useState(false);
   const [showAccountModal, setShowAccountModal] = useState(false);
   const [showAdminModal, setShowAdminModal] = useState(false);
+
+  useEffect(() => {
+  if (favoriteLotId) {
+    localStorage.setItem('flocklite_favorite_lot', favoriteLotId);
+  } else {
+    localStorage.removeItem('flocklite_favorite_lot');
+  }
+}, [favoriteLotId]);
 
   // Admin State
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
@@ -123,6 +134,17 @@ export default function App() {
     permitFilter === 'All' ? true : (lot.permitType || '').toLowerCase() === permitFilter.toLowerCase()
   );
 
+  const sortedLots = [
+  ...filteredLots.filter(lot => lot.id === favoriteLotId),
+  ...filteredLots.filter(lot => lot.id !== favoriteLotId)
+];
+
+const toggleFavorite = (lotId) => {
+  setFavoriteLotId((currentFavorite) =>
+    currentFavorite === lotId ? null : lotId
+  );
+};
+
   // Look the selected lot up by id so its forecast panel follows refreshed data.
   // A lot hidden by the permit filter closes its forecast (and stays closed if the filter is undone).
   const selectedLot = filteredLots.find((lot) => lot.id === selectedLotId) ?? null;
@@ -178,12 +200,14 @@ export default function App() {
       <main className={`dashboard-grid ${isMobile ? 'mode-list' : 'mode-split'}`}>
         <div className="list-column">
           <LotList
-            lots={filteredLots}
+            lots={sortedLots}
             totalCount={lots.length}
             loading={loading}
             onRefresh={() => loadLots(simulatedDelayMs, lots)}
             onSelectLot={selectLot}
             covered={Boolean(selectedLot)}
+            favoriteLotId={favoriteLotId}
+            onToggleFavorite={toggleFavorite}
           />
           <ForecastPanel
             lot={selectedLot}
