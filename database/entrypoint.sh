@@ -24,8 +24,18 @@ fi
 echo "Applying database migrations..."
 python manage.py migrate --noinput
 
-echo "Loading sample parking data..."
-python manage.py loaddata sample_parking_data || true
+echo "Checking whether sample parking data is needed..."
+
+python manage.py shell -c "
+from parking.models import ParkingLot, AvailabilityRecord
+from django.core.management import call_command
+
+if not ParkingLot.objects.exists() and not AvailabilityRecord.objects.exists():
+    print('Loading sample parking data...')
+    call_command('loaddata', 'sample_parking_data')
+else:
+    print('Existing parking data found. Skipping sample data.')
+"
 
 PORT="${PORT:-800}"
 
