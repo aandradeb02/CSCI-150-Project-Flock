@@ -35,6 +35,15 @@ This starts all three services in the background:
 * **Django Backend / Database API** (`flocklite-backend`) — available on port `800`.
 * **React Frontend** (`frontend`) — available on port `5173`.
 
+### Database Initialization
+
+- Django automatically applies database migrations during startup.
+- A fresh database is populated with all 13 mapped parking lots, representing 5,079 parking spaces.
+- Initial parking availability data was generated using the image processor on existing aerial images.
+- If parking data already exists, the startup process preserves it instead of reloading the sample data.
+- Existing databases are not automatically populated with additional parking lots.
+- P1 and P20 intentionally start without stored availability data and use frontend mock values until their aerial images are processed. This allows us to demonstrate live parking availability updates.
+
 ### 2. Verify Container Status
 ```bash
 docker compose ps
@@ -54,7 +63,7 @@ You can run commands directly inside the running containers using `docker compos
 ### Opening an Interactive Shell
 To get an interactive shell inside the backend container:
 ```bash
-docker compose exec flocklite-backend sh
+docker compose exec backend sh
 ```
 *(Any code edits made in `database/dev/` on your host machine are automatically synced into the container via live volume mounts).*
 
@@ -73,12 +82,12 @@ docker compose exec backend python manage.py process_image <image> --lot <lot na
 
 - `<image>`: a file in `backend/images/` (e.g. `testimg5.png`)
 - `--lot`: the lot to update. Use a campus lot code like `P20` so it shows on the map.
-- `--total`: the number of parking spaces in that image. This updates the lot's total spaces.
+- `--total`: Required for unmapped lots without an existing stored capacity. Mapped lot capacities are determined automatically.
 
 Examples:
 ```bash
-docker compose exec backend python manage.py process_image testimg5.png --lot P20 --total 54
-docker compose exec backend python manage.py process_image testimg1.png --lot P20 --total 107
+docker compose exec backend python manage.py process_image student_p1.jpg --lot P1
+docker compose exec backend python manage.py process_image student_p20_1.jpg --lot P20
 ```
 
 Then refresh http://127.0.0.1:800/api/lots and http://localhost:5173 to see the update.
@@ -87,9 +96,16 @@ Notes:
 - The first run downloads the YOLO model and takes a little longer.
 - Each run saves `backend/zone_check_<image>.png`, showing which cars were counted
   (green = counted, red = outside the zones). Zones are set per image in `ZONES` in `backend/processor_v2.py`.
-- Restarting the containers reloads the sample data and resets P20 to 200 spaces. Run the command again after a restart.
 
 ---
+
+## Running Database and REST API Tests
+
+```bash
+docker compose exec backend python manage.py test parking
+```
+
+Runs five automated tests covering database operations, data retrieval, occupancy calculations and API responses.
 
 ## Viewing Logs & Stopping Containers
 
@@ -99,7 +115,7 @@ Notes:
   ```
 * **View logs for backend only**:
   ```bash
-  docker compose logs -f flocklite-backend
+  docker compose logs -f backend
   ```
 * **Stop all containers**:
   ```bash
