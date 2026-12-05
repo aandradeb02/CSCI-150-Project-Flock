@@ -1,20 +1,236 @@
 [
-{
-  "model": "parking.parkinglot",
-  "pk": 1,
-  "fields": {
-    "name": "P20",
-    "permit_type": "student",
-    "total_spaces": 200
+  {
+    "model": "parking.parkinglot",
+    "pk": 1,
+    "fields": {
+      "name": "P20",
+      "permit_type": "student",
+      "total_spaces": 1319
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 2,
+    "fields": {
+      "name": "P1",
+      "permit_type": "student",
+      "total_spaces": 401
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 3,
+    "fields": {
+      "name": "P5",
+      "permit_type": "student",
+      "total_spaces": 509
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 4,
+    "fields": {
+      "name": "P6",
+      "permit_type": "student",
+      "total_spaces": 1210
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 5,
+    "fields": {
+      "name": "P15",
+      "permit_type": "student",
+      "total_spaces": 191
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 6,
+    "fields": {
+      "name": "P4",
+      "permit_type": "Staff",
+      "total_spaces": 282
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 7,
+    "fields": {
+      "name": "P1S",
+      "permit_type": "Staff",
+      "total_spaces": 196
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 8,
+    "fields": {
+      "name": "P16",
+      "permit_type": "Staff",
+      "total_spaces": 85
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 9,
+    "fields": {
+      "name": "P18",
+      "permit_type": "Staff",
+      "total_spaces": 106
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 10,
+    "fields": {
+      "name": "P23",
+      "permit_type": "Staff",
+      "total_spaces": 106
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 11,
+    "fields": {
+      "name": "P24",
+      "permit_type": "Staff",
+      "total_spaces": 216
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 12,
+    "fields": {
+      "name": "P30",
+      "permit_type": "Staff",
+      "total_spaces": 214
+    }
+  },
+  {
+    "model": "parking.parkinglot",
+    "pk": 13,
+    "fields": {
+      "name": "P31",
+      "permit_type": "Staff",
+      "total_spaces": 244
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 4,
+    "fields": {
+      "parking_lot": 1,
+      "available_spaces": 436,
+      "recorded_at": "2026-12-04T22:29:33.809Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 5,
+    "fields": {
+      "parking_lot": 2,
+      "available_spaces": 49,
+      "recorded_at": "2026-12-04T22:37:33.774Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 6,
+    "fields": {
+      "parking_lot": 3,
+      "available_spaces": 499,
+      "recorded_at": "2026-12-05T00:10:38.026Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 7,
+    "fields": {
+      "parking_lot": 4,
+      "available_spaces": 1114,
+      "recorded_at": "2026-12-05T00:11:47.038Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 8,
+    "fields": {
+      "parking_lot": 5,
+      "available_spaces": 171,
+      "recorded_at": "2026-12-05T00:12:05.047Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 9,
+    "fields": {
+      "parking_lot": 6,
+      "available_spaces": 135,
+      "recorded_at": "2026-12-05T00:12:46.870Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 10,
+    "fields": {
+      "parking_lot": 7,
+      "available_spaces": 142,
+      "recorded_at": "2026-12-05T00:14:31.104Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 11,
+    "fields": {
+      "parking_lot": 8,
+      "available_spaces": 22,
+      "recorded_at": "2026-12-05T00:15:01.597Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 12,
+    "fields": {
+      "parking_lot": 9,
+      "available_spaces": 23,
+      "recorded_at": "2026-12-05T00:15:12.352Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 13,
+    "fields": {
+      "parking_lot": 10,
+      "available_spaces": 44,
+      "recorded_at": "2026-12-05T00:15:38.680Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 14,
+    "fields": {
+      "parking_lot": 11,
+      "available_spaces": 133,
+      "recorded_at": "2026-12-05T00:16:08.218Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 15,
+    "fields": {
+      "parking_lot": 12,
+      "available_spaces": 58,
+      "recorded_at": "2026-12-05T00:16:25.650Z"
+    }
+  },
+  {
+    "model": "parking.availabilityrecord",
+    "pk": 16,
+    "fields": {
+      "parking_lot": 13,
+      "available_spaces": 58,
+      "recorded_at": "2026-12-05T00:16:53.564Z"
+    }
   }
-},
-{
-  "model": "parking.availabilityrecord",
-  "pk": 1,
-  "fields": {
-    "parking_lot": 1,
-    "available_spaces": 50,
-    "recorded_at": "2026-11-01T03:52:31.529Z"
-  }
-}
 ]
