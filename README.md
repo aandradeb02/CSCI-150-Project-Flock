@@ -42,6 +42,7 @@ This starts all three services in the background:
 - Initial parking availability data was generated using the image processor on existing aerial images.
 - If parking data already exists, the startup process preserves it instead of reloading the sample data.
 - Existing databases are not automatically populated with additional parking lots.
+- P1 and P20 intentionally start without stored availability data and use frontend mock values until their aerial images are processed. This allows us to demonstrate live parking availability updates.
 
 ### 2. Verify Container Status
 ```bash

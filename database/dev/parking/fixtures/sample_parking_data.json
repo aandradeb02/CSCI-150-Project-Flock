@@ -118,24 +118,6 @@
   },
   {
     "model": "parking.availabilityrecord",
-    "pk": 4,
-    "fields": {
-      "parking_lot": 1,
-      "available_spaces": 436,
-      "recorded_at": "2026-12-04T22:29:33.809Z"
-    }
-  },
-  {
-    "model": "parking.availabilityrecord",
-    "pk": 5,
-    "fields": {
-      "parking_lot": 2,
-      "available_spaces": 49,
-      "recorded_at": "2026-12-04T22:37:33.774Z"
-    }
-  },
-  {
-    "model": "parking.availabilityrecord",
     "pk": 6,
     "fields": {
       "parking_lot": 3,
