@@ -14,7 +14,8 @@ export function getLotHeatZone(lot) {
   if (
     value == null ||
     value === '' ||
-    lot?.status === 'UPDATING'
+    lot?.status === 'UPDATING' ||
+    lot?.unavailable
   ) {
     return {
       level: 'Unknown',

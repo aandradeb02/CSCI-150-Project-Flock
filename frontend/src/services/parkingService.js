@@ -1,7 +1,9 @@
 import { INITIAL_LOTS, INITIAL_ADMIN_LOGS } from '../mocks/mockData';
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== 'false';
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+export const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+// Where lot occupancy comes from: 'mock' (local sample data) or 'live' (the Django API)
+export const DATA_SOURCE = USE_MOCK ? 'mock' : 'live';
 const TIMEOUT_LIMIT_MS = 15000;
 
 /**

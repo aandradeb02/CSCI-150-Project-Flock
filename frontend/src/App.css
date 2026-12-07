@@ -494,7 +494,7 @@ body {
   align-items: flex-start;
 }
 
-.close-btn, .demo-close-btn {
+.close-btn, .admin-close-btn {
   background: none;
   border: none;
   color: var(--text-main);
@@ -558,55 +558,209 @@ body {
   font-size: 0.72rem;
 }
 
-.demo-toolbar {
+.admin-panel {
   position: fixed;
-  bottom: 0;
-  right: 1.5rem;
-  width: 440px;
-  max-width: calc(100vw - 2rem);
-  background: #0f172a;
-  border: 1px solid #2563eb;
-  border-bottom: none;
-  border-radius: 10px 10px 0 0;
-  z-index: 900;
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-dark);
+  z-index: 900; /* below .modal-backdrop so the login card can sit on top */
 }
 
-.demo-toolbar-header {
+.admin-panel-header {
   padding: 0.6rem 0.9rem;
   background: #1e3a8a;
   color: #fff;
-  font-size: 0.82rem;
+  font-size: 1rem;
   font-weight: 600;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-radius: 9px 9px 0 0;
 }
 
-.demo-toolbar-body {
-  padding: 0.85rem;
+.admin-panel-header span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-panel-tabs,
+.admin-panel-body > [role='tabpanel'] {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.admin-panel-tabs {
+  padding: 1rem 1rem 0;
+}
+
+.admin-panel-body {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  font-size: 0.86rem;
+}
+
+.admin-panel-stack {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+.admin-panel-body [hidden] {
+  display: none;
+}
+
+.admin-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-control-group label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.admin-input {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
   font-size: 0.78rem;
 }
 
-.demo-control-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+.admin-lot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.5rem;
 }
 
-.demo-logs {
+.admin-lot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--card-bg);
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+}
+
+.admin-status-card {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  max-width: 640px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+}
+
+.admin-status-card dt {
+  color: var(--text-muted);
+}
+
+.admin-status-card dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-status-live {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.admin-status-mock {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.admin-status-on {
+  color: #4ade80;
+}
+
+.admin-status-off {
+  color: #f87171;
+}
+
+.admin-error {
+  color: #f87171;
+}
+
+.admin-upload-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 420px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem;
+}
+
+.admin-upload-thumb {
+  width: 96px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #020617;
+}
+
+.admin-upload-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-upload-info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-upload-remove {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem;
+}
+
+.admin-logs {
   background: #020617;
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0.5rem;
-  max-height: 95px;
+  max-height: 320px;
   overflow-y: auto;
   font-family: monospace;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
+}
+
+.login-success {
+  color: #4ade80;
+}
+
+.login-error {
+  color: #f87171;
+  font-size: 0.84rem;
+}
+
+.unavailable-badge {
+  background: rgba(185, 28, 28, 0.2);
+  color: #fca5a5;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 /* ---------- Mobile Navbar & Slide-Out Menu ---------- */
