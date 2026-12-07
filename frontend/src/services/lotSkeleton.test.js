@@ -18,6 +18,9 @@ const SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" data-
       <polygon class="stall" data-row="zone1" data-spot="0" points="20,0 60,0 60,50 20,50"/>
       <polygon class="stall skip ada" data-row="zone1" data-spot="1" points="60,0 100,0 100,50 60,50"/>
     </g>
+    <g class="stall-row" id="zone2" data-spots="1" data-direction="horizontal">
+      <polygon class="stall loading" data-row="zone2" data-spot="0" points="100,0 140,0 140,50 100,50"/>
+    </g>
   </g>
   <g id="entrances"><circle class="entrance" cx="0" cy="75" r="5" data-label="edge-w"/></g>
 </svg>`;
@@ -34,13 +37,14 @@ describe('parseLotSkeleton', () => {
     expect(skeleton.entrances).toEqual([{ x: 0, y: 75, label: 'edge-w' }]);
   });
 
-  it('keeps each stall with its row, spot number, and skip/ADA flags', () => {
-    const [row] = parseLotSkeleton(SVG).rows;
+  it('keeps each stall with its row, spot number, and skip/ADA/loading flags', () => {
+    const [row, loadingRow] = parseLotSkeleton(SVG).rows;
     expect(row).toMatchObject({ id: 'zone1', spots: 2 });
-    expect(row.stalls.map(({ spot, skip, ada }) => ({ spot, skip, ada }))).toEqual([
-      { spot: 0, skip: false, ada: false },
-      { spot: 1, skip: true, ada: true }
+    expect(row.stalls.map(({ spot, skip, ada, loading }) => ({ spot, skip, ada, loading }))).toEqual([
+      { spot: 0, skip: false, ada: false, loading: false },
+      { spot: 1, skip: true, ada: true, loading: false }
     ]);
+    expect(loadingRow.stalls[0]).toMatchObject({ spot: 0, skip: false, ada: false, loading: true });
   });
 
   it('reads painted stall lines per row, or none when the layer is missing', () => {

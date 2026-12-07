@@ -74,7 +74,8 @@ export function parseLotSkeleton(svgText) {
         spot: Number(stall.getAttribute('data-spot')),
         points: toPoints(stall.getAttribute('points')),
         skip: stall.classList.contains('skip'),
-        ada: stall.classList.contains('ada')
+        ada: stall.classList.contains('ada'),
+        loading: stall.classList.contains('loading')
       }))
     })),
     // Optional painted stall lines, one path per row (open on the aisle side).

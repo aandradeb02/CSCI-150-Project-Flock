@@ -1,0 +1,716 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 1000"
+     data-lot="P5" data-permit="Student" data-image="P5goglerth.PNG" data-image-size="1168 1000">
+  <style>
+    .lot-outline { fill: #1e293b; stroke: #94a3b8; stroke-width: 3; }
+    .island      { fill: #15803d; stroke: none; }
+    .aisle       { fill: none; stroke: #475569; stroke-width: 4; stroke-dasharray: 14 10; stroke-linecap: round; }
+    .aisle-arrow { fill: #475569; }
+    .stall       { fill: transparent; stroke: none; }
+    .stall.skip  { fill: #15803d; }
+    .stall.loading { fill: #94a3b8; }
+    .stall.ada   { fill: #2563eb; fill-opacity: 0.35; }
+    .stall-lines { fill: none; stroke: #f1f5f9; stroke-width: 2; stroke-linecap: butt; }
+    .entrance    { fill: #f8fafc; stroke: #0b1120; stroke-width: 3; }
+  </style>
+
+  <g id="outline">
+    <polygon class="lot-outline" points="92,0 1062,0 1066,108 1106,108 1106,828 883,828 883,868 268,868 258,790 240,730 205,665 172,600 135,530 108,470 96,420 92,330 90,200"/>
+  </g>
+
+  <g id="islands">
+    <polygon class="island" points="93,28 110.8,26 110.8,108 93,106 92,67"/>
+    <polygon class="island" points="985,28 1002.6,30 1013.2,40 1017,68 1013.2,96 1002.6,106 985,108"/>
+    <polygon class="island" points="91,162 110.8,160 110.8,242 91,240 90,201"/>
+    <polygon class="island" points="985,160 1002.6,162 1013.2,172 1017,202 1013.2,232 1002.6,242 985,244"/>
+    <polygon class="island" points="93.8,306 100.6,296 110.8,294 110.8,377 100.6,375 93.8,365 91.8,335.5"/>
+    <polygon class="island" points="985,294 1001.5,296 1011.4,306 1015,335.5 1011.4,365 1001.5,375 985,377"/>
+    <polygon class="island" points="110.8,330 985,330 985,340 110.8,340"/>
+    <polygon class="island" points="108,438 123.2,428 146,426 146,510 123.2,508 108,498 106,468"/>
+    <polygon class="island" points="146,428 183,428 183,510 146,510"/>
+    <polygon class="island" points="984,428 1000.5,430 1010.4,440 1014,470 1010.4,500 1000.5,510 984,512"/>
+    <polygon class="island" points="178,566 196,558 219.4,560 219.4,644 205,644 185,605"/>
+    <polygon class="island" points="984,563 1000.5,565 1010.4,575 1014,604.5 1010.4,634 1000.5,644 984,646"/>
+    <polygon class="island" points="246,700 258,692 274,692 274,776 260,774 250,740"/>
+    <polygon class="island" points="984,694 1000.5,696 1010.4,706 1014,736 1010.4,766 1000.5,776 984,778"/>
+    <polygon class="island" points="272,840 280,828 292.2,827 292.2,867 270,867"/>
+  </g>
+
+  <g id="aisles">
+    <polyline class="aisle" points="92,12 1040,12"/>
+    <polyline class="aisle" points="90,134 1040,134"/>
+    <polyline class="aisle" points="91,267 1040,267"/>
+    <polyline class="aisle" points="94,402 1040,402"/>
+    <polyline class="aisle" points="138,536 1040,536"/>
+    <polyline class="aisle" points="207,668 1040,668"/>
+    <polyline class="aisle" points="258,801 1040,801"/>
+    <polyline class="aisle" points="1040,0 1040,12 1040,134 1040,267 1040,402 1040,536 1040,668 1040,801"/>
+  </g>
+
+  <g id="rows">
+    <g class="stall-row" id="zone1" data-spots="48" data-direction="horizontal">
+      <polygon class="stall" data-row="zone1" data-spot="0" points="110.8,26 129,26 129,67 110.8,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="1" points="129,26 147.2,26 147.2,67 129,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="2" points="147.2,26 165.4,26 165.4,67 147.2,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="3" points="165.4,26 183.6,26 183.6,67 165.4,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="4" points="183.6,26 201.9,26 201.9,67 183.6,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="5" points="201.9,26 220.1,26 220.1,67 201.9,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="6" points="220.1,26 238.3,26 238.3,67 220.1,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="7" points="238.3,26 256.5,26 256.5,67 238.3,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="8" points="256.5,26 274.7,26 274.7,67 256.5,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="9" points="274.7,26 292.9,26 292.9,67 274.7,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="10" points="292.9,26 311.1,26 311.1,67 292.9,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="11" points="311.1,26 329.4,26 329.4,67 311.1,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="12" points="329.4,26 347.6,26 347.6,67 329.4,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="13" points="347.6,26 365.8,26 365.8,67 347.6,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="14" points="365.8,26 384,26 384,67 365.8,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="15" points="384,26 402.2,26 402.2,67 384,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="16" points="402.2,26 420.4,26 420.4,67 402.2,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="17" points="420.4,26 438.6,26 438.6,67 420.4,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="18" points="438.6,26 456.8,26 456.8,67 438.6,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="19" points="456.8,26 475.1,26 475.1,67 456.8,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="20" points="475.1,26 493.3,26 493.3,67 475.1,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="21" points="493.3,26 511.5,26 511.5,67 493.3,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="22" points="511.5,26 529.7,26 529.7,67 511.5,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="23" points="529.7,26 547.9,26 547.9,67 529.7,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="24" points="547.9,26 566.1,26 566.1,67 547.9,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="25" points="566.1,26 584.3,26 584.3,67 566.1,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="26" points="584.3,26 602.5,26 602.5,67 584.3,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="27" points="602.5,26 620.8,26 620.8,67 602.5,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="28" points="620.8,26 639,26 639,67 620.8,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="29" points="639,26 657.2,26 657.2,67 639,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="30" points="657.2,26 675.4,26 675.4,67 657.2,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="31" points="675.4,26 693.6,26 693.6,67 675.4,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="32" points="693.6,26 711.8,26 711.8,67 693.6,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="33" points="711.8,26 730,26 730,67 711.8,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="34" points="730,26 748.2,26 748.2,67 730,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="35" points="748.2,26 766.5,26 766.5,67 748.2,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="36" points="766.5,26 784.7,26 784.7,67 766.5,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="37" points="784.7,26 802.9,26 802.9,67 784.7,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="38" points="802.9,26 821.1,26 821.1,67 802.9,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="39" points="821.1,26 839.3,26 839.3,67 821.1,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="40" points="839.3,26 857.5,26 857.5,67 839.3,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="41" points="857.5,26 875.7,26 875.7,67 857.5,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="42" points="875.7,26 893.9,26 893.9,67 875.7,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="43" points="893.9,26 912.1,26 912.1,67 893.9,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="44" points="912.1,26 930.4,26 930.4,67 912.1,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="45" points="930.4,26 948.6,26 948.6,67 930.4,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="46" points="948.6,26 966.8,26 966.8,67 948.6,67"/>
+      <polygon class="stall" data-row="zone1" data-spot="47" points="966.8,26 985,26 985,67 966.8,67"/>
+    </g>
+    <g class="stall-row" id="zone2" data-spots="48" data-direction="horizontal">
+      <polygon class="stall" data-row="zone2" data-spot="0" points="110.8,67 129,67 129,108 110.8,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="1" points="129,67 147.2,67 147.2,108 129,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="2" points="147.2,67 165.4,67 165.4,108 147.2,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="3" points="165.4,67 183.6,67 183.6,108 165.4,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="4" points="183.6,67 201.9,67 201.9,108 183.6,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="5" points="201.9,67 220.1,67 220.1,108 201.9,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="6" points="220.1,67 238.3,67 238.3,108 220.1,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="7" points="238.3,67 256.5,67 256.5,108 238.3,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="8" points="256.5,67 274.7,67 274.7,108 256.5,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="9" points="274.7,67 292.9,67 292.9,108 274.7,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="10" points="292.9,67 311.1,67 311.1,108 292.9,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="11" points="311.1,67 329.4,67 329.4,108 311.1,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="12" points="329.4,67 347.6,67 347.6,108 329.4,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="13" points="347.6,67 365.8,67 365.8,108 347.6,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="14" points="365.8,67 384,67 384,108 365.8,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="15" points="384,67 402.2,67 402.2,108 384,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="16" points="402.2,67 420.4,67 420.4,108 402.2,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="17" points="420.4,67 438.6,67 438.6,108 420.4,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="18" points="438.6,67 456.8,67 456.8,108 438.6,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="19" points="456.8,67 475.1,67 475.1,108 456.8,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="20" points="475.1,67 493.3,67 493.3,108 475.1,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="21" points="493.3,67 511.5,67 511.5,108 493.3,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="22" points="511.5,67 529.7,67 529.7,108 511.5,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="23" points="529.7,67 547.9,67 547.9,108 529.7,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="24" points="547.9,67 566.1,67 566.1,108 547.9,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="25" points="566.1,67 584.3,67 584.3,108 566.1,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="26" points="584.3,67 602.5,67 602.5,108 584.3,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="27" points="602.5,67 620.8,67 620.8,108 602.5,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="28" points="620.8,67 639,67 639,108 620.8,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="29" points="639,67 657.2,67 657.2,108 639,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="30" points="657.2,67 675.4,67 675.4,108 657.2,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="31" points="675.4,67 693.6,67 693.6,108 675.4,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="32" points="693.6,67 711.8,67 711.8,108 693.6,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="33" points="711.8,67 730,67 730,108 711.8,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="34" points="730,67 748.2,67 748.2,108 730,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="35" points="748.2,67 766.5,67 766.5,108 748.2,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="36" points="766.5,67 784.7,67 784.7,108 766.5,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="37" points="784.7,67 802.9,67 802.9,108 784.7,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="38" points="802.9,67 821.1,67 821.1,108 802.9,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="39" points="821.1,67 839.3,67 839.3,108 821.1,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="40" points="839.3,67 857.5,67 857.5,108 839.3,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="41" points="857.5,67 875.7,67 875.7,108 857.5,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="42" points="875.7,67 893.9,67 893.9,108 875.7,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="43" points="893.9,67 912.1,67 912.1,108 893.9,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="44" points="912.1,67 930.4,67 930.4,108 912.1,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="45" points="930.4,67 948.6,67 948.6,108 930.4,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="46" points="948.6,67 966.8,67 966.8,108 948.6,108"/>
+      <polygon class="stall" data-row="zone2" data-spot="47" points="966.8,67 985,67 985,108 966.8,108"/>
+    </g>
+    <g class="stall-row" id="zone3" data-spots="48" data-direction="horizontal">
+      <polygon class="stall" data-row="zone3" data-spot="0" points="110.8,160 129,160 129,201 110.8,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="1" points="129,160 147.2,160 147.2,201 129,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="2" points="147.2,160 165.4,160 165.4,201 147.2,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="3" points="165.4,160 183.6,160 183.6,201 165.4,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="4" points="183.6,160 201.9,160 201.9,201 183.6,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="5" points="201.9,160 220.1,160 220.1,201 201.9,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="6" points="220.1,160 238.3,160 238.3,201 220.1,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="7" points="238.3,160 256.5,160 256.5,201 238.3,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="8" points="256.5,160 274.7,160 274.7,201 256.5,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="9" points="274.7,160 292.9,160 292.9,201 274.7,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="10" points="292.9,160 311.1,160 311.1,201 292.9,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="11" points="311.1,160 329.4,160 329.4,201 311.1,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="12" points="329.4,160 347.6,160 347.6,201 329.4,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="13" points="347.6,160 365.8,160 365.8,201 347.6,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="14" points="365.8,160 384,160 384,201 365.8,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="15" points="384,160 402.2,160 402.2,201 384,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="16" points="402.2,160 420.4,160 420.4,201 402.2,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="17" points="420.4,160 438.6,160 438.6,201 420.4,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="18" points="438.6,160 456.8,160 456.8,201 438.6,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="19" points="456.8,160 475.1,160 475.1,201 456.8,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="20" points="475.1,160 493.3,160 493.3,201 475.1,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="21" points="493.3,160 511.5,160 511.5,201 493.3,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="22" points="511.5,160 529.7,160 529.7,201 511.5,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="23" points="529.7,160 547.9,160 547.9,201 529.7,201"/>
+      <polygon class="stall loading" data-row="zone3" data-spot="24" points="547.9,160 566.1,160 566.1,201 547.9,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="25" points="566.1,160 584.3,160 584.3,201 566.1,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="26" points="584.3,160 602.5,160 602.5,201 584.3,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="27" points="602.5,160 620.8,160 620.8,201 602.5,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="28" points="620.8,160 639,160 639,201 620.8,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="29" points="639,160 657.2,160 657.2,201 639,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="30" points="657.2,160 675.4,160 675.4,201 657.2,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="31" points="675.4,160 693.6,160 693.6,201 675.4,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="32" points="693.6,160 711.8,160 711.8,201 693.6,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="33" points="711.8,160 730,160 730,201 711.8,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="34" points="730,160 748.2,160 748.2,201 730,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="35" points="748.2,160 766.5,160 766.5,201 748.2,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="36" points="766.5,160 784.7,160 784.7,201 766.5,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="37" points="784.7,160 802.9,160 802.9,201 784.7,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="38" points="802.9,160 821.1,160 821.1,201 802.9,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="39" points="821.1,160 839.3,160 839.3,201 821.1,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="40" points="839.3,160 857.5,160 857.5,201 839.3,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="41" points="857.5,160 875.7,160 875.7,201 857.5,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="42" points="875.7,160 893.9,160 893.9,201 875.7,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="43" points="893.9,160 912.1,160 912.1,201 893.9,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="44" points="912.1,160 930.4,160 930.4,201 912.1,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="45" points="930.4,160 948.6,160 948.6,201 930.4,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="46" points="948.6,160 966.8,160 966.8,201 948.6,201"/>
+      <polygon class="stall" data-row="zone3" data-spot="47" points="966.8,160 985,160 985,201 966.8,201"/>
+    </g>
+    <g class="stall-row" id="zone4" data-spots="48" data-direction="horizontal">
+      <polygon class="stall" data-row="zone4" data-spot="0" points="110.8,201 129,201 129,242 110.8,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="1" points="129,201 147.2,201 147.2,242 129,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="2" points="147.2,201 165.4,201 165.4,242 147.2,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="3" points="165.4,201 183.6,201 183.6,242 165.4,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="4" points="183.6,201 201.9,201 201.9,242 183.6,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="5" points="201.9,201 220.1,201 220.1,242 201.9,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="6" points="220.1,201 238.3,201 238.3,242 220.1,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="7" points="238.3,201 256.5,201 256.5,242 238.3,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="8" points="256.5,201 274.7,201 274.7,242 256.5,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="9" points="274.7,201 292.9,201 292.9,242 274.7,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="10" points="292.9,201 311.1,201 311.1,242 292.9,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="11" points="311.1,201 329.4,201 329.4,242 311.1,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="12" points="329.4,201 347.6,201 347.6,242 329.4,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="13" points="347.6,201 365.8,201 365.8,242 347.6,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="14" points="365.8,201 384,201 384,242 365.8,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="15" points="384,201 402.2,201 402.2,242 384,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="16" points="402.2,201 420.4,201 420.4,242 402.2,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="17" points="420.4,201 438.6,201 438.6,242 420.4,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="18" points="438.6,201 456.8,201 456.8,242 438.6,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="19" points="456.8,201 475.1,201 475.1,242 456.8,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="20" points="475.1,201 493.3,201 493.3,242 475.1,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="21" points="493.3,201 511.5,201 511.5,242 493.3,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="22" points="511.5,201 529.7,201 529.7,242 511.5,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="23" points="529.7,201 547.9,201 547.9,242 529.7,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="24" points="547.9,201 566.1,201 566.1,242 547.9,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="25" points="566.1,201 584.3,201 584.3,242 566.1,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="26" points="584.3,201 602.5,201 602.5,242 584.3,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="27" points="602.5,201 620.8,201 620.8,242 602.5,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="28" points="620.8,201 639,201 639,242 620.8,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="29" points="639,201 657.2,201 657.2,242 639,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="30" points="657.2,201 675.4,201 675.4,242 657.2,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="31" points="675.4,201 693.6,201 693.6,242 675.4,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="32" points="693.6,201 711.8,201 711.8,242 693.6,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="33" points="711.8,201 730,201 730,242 711.8,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="34" points="730,201 748.2,201 748.2,242 730,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="35" points="748.2,201 766.5,201 766.5,242 748.2,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="36" points="766.5,201 784.7,201 784.7,242 766.5,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="37" points="784.7,201 802.9,201 802.9,242 784.7,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="38" points="802.9,201 821.1,201 821.1,242 802.9,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="39" points="821.1,201 839.3,201 839.3,242 821.1,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="40" points="839.3,201 857.5,201 857.5,242 839.3,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="41" points="857.5,201 875.7,201 875.7,242 857.5,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="42" points="875.7,201 893.9,201 893.9,242 875.7,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="43" points="893.9,201 912.1,201 912.1,242 893.9,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="44" points="912.1,201 930.4,201 930.4,242 912.1,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="45" points="930.4,201 948.6,201 948.6,242 930.4,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="46" points="948.6,201 966.8,201 966.8,242 948.6,242"/>
+      <polygon class="stall" data-row="zone4" data-spot="47" points="966.8,201 985,201 985,242 966.8,242"/>
+    </g>
+    <g class="stall-row" id="zone5" data-spots="48" data-direction="horizontal">
+      <polygon class="stall" data-row="zone5" data-spot="0" points="110.8,293 129,293 129,330 110.8,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="1" points="129,293 147.2,293 147.2,330 129,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="2" points="147.2,293 165.4,293 165.4,330 147.2,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="3" points="165.4,293 183.6,293 183.6,330 165.4,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="4" points="183.6,293 201.9,293 201.9,330 183.6,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="5" points="201.9,293 220.1,293 220.1,330 201.9,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="6" points="220.1,293 238.3,293 238.3,330 220.1,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="7" points="238.3,293 256.5,293 256.5,330 238.3,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="8" points="256.5,293 274.7,293 274.7,330 256.5,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="9" points="274.7,293 292.9,293 292.9,330 274.7,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="10" points="292.9,293 311.1,293 311.1,330 292.9,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="11" points="311.1,293 329.4,293 329.4,330 311.1,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="12" points="329.4,293 347.6,293 347.6,330 329.4,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="13" points="347.6,293 365.8,293 365.8,330 347.6,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="14" points="365.8,293 384,293 384,330 365.8,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="15" points="384,293 402.2,293 402.2,330 384,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="16" points="402.2,293 420.4,293 420.4,330 402.2,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="17" points="420.4,293 438.6,293 438.6,330 420.4,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="18" points="438.6,293 456.8,293 456.8,330 438.6,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="19" points="456.8,293 475.1,293 475.1,330 456.8,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="20" points="475.1,293 493.3,293 493.3,330 475.1,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="21" points="493.3,293 511.5,293 511.5,330 493.3,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="22" points="511.5,293 529.7,293 529.7,330 511.5,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="23" points="529.7,293 547.9,293 547.9,330 529.7,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="24" points="547.9,293 566.1,293 566.1,330 547.9,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="25" points="566.1,293 584.3,293 584.3,330 566.1,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="26" points="584.3,293 602.5,293 602.5,330 584.3,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="27" points="602.5,293 620.8,293 620.8,330 602.5,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="28" points="620.8,293 639,293 639,330 620.8,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="29" points="639,293 657.2,293 657.2,330 639,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="30" points="657.2,293 675.4,293 675.4,330 657.2,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="31" points="675.4,293 693.6,293 693.6,330 675.4,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="32" points="693.6,293 711.8,293 711.8,330 693.6,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="33" points="711.8,293 730,293 730,330 711.8,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="34" points="730,293 748.2,293 748.2,330 730,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="35" points="748.2,293 766.5,293 766.5,330 748.2,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="36" points="766.5,293 784.7,293 784.7,330 766.5,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="37" points="784.7,293 802.9,293 802.9,330 784.7,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="38" points="802.9,293 821.1,293 821.1,330 802.9,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="39" points="821.1,293 839.3,293 839.3,330 821.1,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="40" points="839.3,293 857.5,293 857.5,330 839.3,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="41" points="857.5,293 875.7,293 875.7,330 857.5,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="42" points="875.7,293 893.9,293 893.9,330 875.7,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="43" points="893.9,293 912.1,293 912.1,330 893.9,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="44" points="912.1,293 930.4,293 930.4,330 912.1,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="45" points="930.4,293 948.6,293 948.6,330 930.4,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="46" points="948.6,293 966.8,293 966.8,330 948.6,330"/>
+      <polygon class="stall" data-row="zone5" data-spot="47" points="966.8,293 985,293 985,330 966.8,330"/>
+    </g>
+    <g class="stall-row" id="zone6" data-spots="48" data-direction="horizontal">
+      <polygon class="stall" data-row="zone6" data-spot="0" points="110.8,340 129,340 129,377 110.8,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="1" points="129,340 147.2,340 147.2,377 129,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="2" points="147.2,340 165.4,340 165.4,377 147.2,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="3" points="165.4,340 183.6,340 183.6,377 165.4,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="4" points="183.6,340 201.9,340 201.9,377 183.6,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="5" points="201.9,340 220.1,340 220.1,377 201.9,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="6" points="220.1,340 238.3,340 238.3,377 220.1,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="7" points="238.3,340 256.5,340 256.5,377 238.3,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="8" points="256.5,340 274.7,340 274.7,377 256.5,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="9" points="274.7,340 292.9,340 292.9,377 274.7,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="10" points="292.9,340 311.1,340 311.1,377 292.9,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="11" points="311.1,340 329.4,340 329.4,377 311.1,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="12" points="329.4,340 347.6,340 347.6,377 329.4,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="13" points="347.6,340 365.8,340 365.8,377 347.6,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="14" points="365.8,340 384,340 384,377 365.8,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="15" points="384,340 402.2,340 402.2,377 384,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="16" points="402.2,340 420.4,340 420.4,377 402.2,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="17" points="420.4,340 438.6,340 438.6,377 420.4,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="18" points="438.6,340 456.8,340 456.8,377 438.6,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="19" points="456.8,340 475.1,340 475.1,377 456.8,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="20" points="475.1,340 493.3,340 493.3,377 475.1,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="21" points="493.3,340 511.5,340 511.5,377 493.3,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="22" points="511.5,340 529.7,340 529.7,377 511.5,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="23" points="529.7,340 547.9,340 547.9,377 529.7,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="24" points="547.9,340 566.1,340 566.1,377 547.9,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="25" points="566.1,340 584.3,340 584.3,377 566.1,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="26" points="584.3,340 602.5,340 602.5,377 584.3,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="27" points="602.5,340 620.8,340 620.8,377 602.5,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="28" points="620.8,340 639,340 639,377 620.8,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="29" points="639,340 657.2,340 657.2,377 639,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="30" points="657.2,340 675.4,340 675.4,377 657.2,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="31" points="675.4,340 693.6,340 693.6,377 675.4,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="32" points="693.6,340 711.8,340 711.8,377 693.6,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="33" points="711.8,340 730,340 730,377 711.8,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="34" points="730,340 748.2,340 748.2,377 730,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="35" points="748.2,340 766.5,340 766.5,377 748.2,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="36" points="766.5,340 784.7,340 784.7,377 766.5,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="37" points="784.7,340 802.9,340 802.9,377 784.7,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="38" points="802.9,340 821.1,340 821.1,377 802.9,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="39" points="821.1,340 839.3,340 839.3,377 821.1,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="40" points="839.3,340 857.5,340 857.5,377 839.3,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="41" points="857.5,340 875.7,340 875.7,377 857.5,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="42" points="875.7,340 893.9,340 893.9,377 875.7,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="43" points="893.9,340 912.1,340 912.1,377 893.9,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="44" points="912.1,340 930.4,340 930.4,377 912.1,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="45" points="930.4,340 948.6,340 948.6,377 930.4,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="46" points="948.6,340 966.8,340 966.8,377 948.6,377"/>
+      <polygon class="stall" data-row="zone6" data-spot="47" points="966.8,340 985,340 985,377 966.8,377"/>
+    </g>
+    <g class="stall-row" id="zone7" data-spots="44" data-direction="horizontal">
+      <polygon class="stall" data-row="zone7" data-spot="0" points="183,428 201.2,428 201.2,469 183,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="1" points="201.2,428 219.4,428 219.4,469 201.2,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="2" points="219.4,428 237.6,428 237.6,469 219.4,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="3" points="237.6,428 255.8,428 255.8,469 237.6,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="4" points="255.8,428 274,428 274,469 255.8,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="5" points="274,428 292.2,428 292.2,469 274,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="6" points="292.2,428 310.4,428 310.4,469 292.2,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="7" points="310.4,428 328.6,428 328.6,469 310.4,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="8" points="328.6,428 346.8,428 346.8,469 328.6,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="9" points="346.8,428 365,428 365,469 346.8,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="10" points="365,428 383.2,428 383.2,469 365,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="11" points="383.2,428 401.5,428 401.5,469 383.2,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="12" points="401.5,428 419.7,428 419.7,469 401.5,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="13" points="419.7,428 437.9,428 437.9,469 419.7,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="14" points="437.9,428 456.1,428 456.1,469 437.9,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="15" points="456.1,428 474.3,428 474.3,469 456.1,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="16" points="474.3,428 492.5,428 492.5,469 474.3,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="17" points="492.5,428 510.7,428 510.7,469 492.5,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="18" points="510.7,428 528.9,428 528.9,469 510.7,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="19" points="528.9,428 547.1,428 547.1,469 528.9,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="20" points="547.1,428 565.3,428 565.3,469 547.1,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="21" points="565.3,428 583.5,428 583.5,469 565.3,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="22" points="583.5,428 601.7,428 601.7,469 583.5,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="23" points="601.7,428 619.9,428 619.9,469 601.7,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="24" points="619.9,428 638.1,428 638.1,469 619.9,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="25" points="638.1,428 656.3,428 656.3,469 638.1,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="26" points="656.3,428 674.5,428 674.5,469 656.3,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="27" points="674.5,428 692.7,428 692.7,469 674.5,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="28" points="692.7,428 710.9,428 710.9,469 692.7,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="29" points="710.9,428 729.1,428 729.1,469 710.9,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="30" points="729.1,428 747.3,428 747.3,469 729.1,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="31" points="747.3,428 765.5,428 765.5,469 747.3,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="32" points="765.5,428 783.8,428 783.8,469 765.5,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="33" points="783.8,428 802,428 802,469 783.8,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="34" points="802,428 820.2,428 820.2,469 802,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="35" points="820.2,428 838.4,428 838.4,469 820.2,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="36" points="838.4,428 856.6,428 856.6,469 838.4,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="37" points="856.6,428 874.8,428 874.8,469 856.6,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="38" points="874.8,428 893,428 893,469 874.8,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="39" points="893,428 911.2,428 911.2,469 893,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="40" points="911.2,428 929.4,428 929.4,469 911.2,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="41" points="929.4,428 947.6,428 947.6,469 929.4,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="42" points="947.6,428 965.8,428 965.8,469 947.6,469"/>
+      <polygon class="stall" data-row="zone7" data-spot="43" points="965.8,428 984,428 984,469 965.8,469"/>
+    </g>
+    <g class="stall-row" id="zone8" data-spots="44" data-direction="horizontal">
+      <polygon class="stall" data-row="zone8" data-spot="0" points="183,469 201.2,469 201.2,510 183,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="1" points="201.2,469 219.4,469 219.4,510 201.2,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="2" points="219.4,469 237.6,469 237.6,510 219.4,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="3" points="237.6,469 255.8,469 255.8,510 237.6,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="4" points="255.8,469 274,469 274,510 255.8,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="5" points="274,469 292.2,469 292.2,510 274,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="6" points="292.2,469 310.4,469 310.4,510 292.2,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="7" points="310.4,469 328.6,469 328.6,510 310.4,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="8" points="328.6,469 346.8,469 346.8,510 328.6,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="9" points="346.8,469 365,469 365,510 346.8,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="10" points="365,469 383.2,469 383.2,510 365,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="11" points="383.2,469 401.5,469 401.5,510 383.2,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="12" points="401.5,469 419.7,469 419.7,510 401.5,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="13" points="419.7,469 437.9,469 437.9,510 419.7,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="14" points="437.9,469 456.1,469 456.1,510 437.9,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="15" points="456.1,469 474.3,469 474.3,510 456.1,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="16" points="474.3,469 492.5,469 492.5,510 474.3,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="17" points="492.5,469 510.7,469 510.7,510 492.5,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="18" points="510.7,469 528.9,469 528.9,510 510.7,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="19" points="528.9,469 547.1,469 547.1,510 528.9,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="20" points="547.1,469 565.3,469 565.3,510 547.1,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="21" points="565.3,469 583.5,469 583.5,510 565.3,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="22" points="583.5,469 601.7,469 601.7,510 583.5,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="23" points="601.7,469 619.9,469 619.9,510 601.7,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="24" points="619.9,469 638.1,469 638.1,510 619.9,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="25" points="638.1,469 656.3,469 656.3,510 638.1,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="26" points="656.3,469 674.5,469 674.5,510 656.3,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="27" points="674.5,469 692.7,469 692.7,510 674.5,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="28" points="692.7,469 710.9,469 710.9,510 692.7,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="29" points="710.9,469 729.1,469 729.1,510 710.9,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="30" points="729.1,469 747.3,469 747.3,510 729.1,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="31" points="747.3,469 765.5,469 765.5,510 747.3,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="32" points="765.5,469 783.8,469 783.8,510 765.5,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="33" points="783.8,469 802,469 802,510 783.8,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="34" points="802,469 820.2,469 820.2,510 802,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="35" points="820.2,469 838.4,469 838.4,510 820.2,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="36" points="838.4,469 856.6,469 856.6,510 838.4,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="37" points="856.6,469 874.8,469 874.8,510 856.6,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="38" points="874.8,469 893,469 893,510 874.8,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="39" points="893,469 911.2,469 911.2,510 893,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="40" points="911.2,469 929.4,469 929.4,510 911.2,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="41" points="929.4,469 947.6,469 947.6,510 929.4,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="42" points="947.6,469 965.8,469 965.8,510 947.6,510"/>
+      <polygon class="stall" data-row="zone8" data-spot="43" points="965.8,469 984,469 984,510 965.8,510"/>
+    </g>
+    <g class="stall-row" id="zone9" data-spots="42" data-direction="horizontal">
+      <polygon class="stall" data-row="zone9" data-spot="0" points="219.4,563 237.6,563 237.6,602 219.4,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="1" points="237.6,563 255.8,563 255.8,602 237.6,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="2" points="255.8,563 274,563 274,602 255.8,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="3" points="274,563 292.2,563 292.2,602 274,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="4" points="292.2,563 310.4,563 310.4,602 292.2,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="5" points="310.4,563 328.6,563 328.6,602 310.4,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="6" points="328.6,563 346.8,563 346.8,602 328.6,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="7" points="346.8,563 365,563 365,602 346.8,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="8" points="365,563 383.2,563 383.2,602 365,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="9" points="383.2,563 401.5,563 401.5,602 383.2,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="10" points="401.5,563 419.7,563 419.7,602 401.5,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="11" points="419.7,563 437.9,563 437.9,602 419.7,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="12" points="437.9,563 456.1,563 456.1,602 437.9,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="13" points="456.1,563 474.3,563 474.3,602 456.1,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="14" points="474.3,563 492.5,563 492.5,602 474.3,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="15" points="492.5,563 510.7,563 510.7,602 492.5,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="16" points="510.7,563 528.9,563 528.9,602 510.7,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="17" points="528.9,563 547.1,563 547.1,602 528.9,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="18" points="547.1,563 565.3,563 565.3,602 547.1,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="19" points="565.3,563 583.5,563 583.5,602 565.3,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="20" points="583.5,563 601.7,563 601.7,602 583.5,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="21" points="601.7,563 619.9,563 619.9,602 601.7,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="22" points="619.9,563 638.1,563 638.1,602 619.9,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="23" points="638.1,563 656.3,563 656.3,602 638.1,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="24" points="656.3,563 674.5,563 674.5,602 656.3,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="25" points="674.5,563 692.7,563 692.7,602 674.5,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="26" points="692.7,563 710.9,563 710.9,602 692.7,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="27" points="710.9,563 729.1,563 729.1,602 710.9,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="28" points="729.1,563 747.3,563 747.3,602 729.1,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="29" points="747.3,563 765.5,563 765.5,602 747.3,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="30" points="765.5,563 783.8,563 783.8,602 765.5,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="31" points="783.8,563 802,563 802,602 783.8,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="32" points="802,563 820.2,563 820.2,602 802,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="33" points="820.2,563 838.4,563 838.4,602 820.2,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="34" points="838.4,563 856.6,563 856.6,602 838.4,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="35" points="856.6,563 874.8,563 874.8,602 856.6,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="36" points="874.8,563 893,563 893,602 874.8,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="37" points="893,563 911.2,563 911.2,602 893,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="38" points="911.2,563 929.4,563 929.4,602 911.2,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="39" points="929.4,563 947.6,563 947.6,602 929.4,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="40" points="947.6,563 965.8,563 965.8,602 947.6,602"/>
+      <polygon class="stall" data-row="zone9" data-spot="41" points="965.8,563 984,563 984,602 965.8,602"/>
+    </g>
+    <g class="stall-row" id="zone10" data-spots="42" data-direction="horizontal">
+      <polygon class="stall" data-row="zone10" data-spot="0" points="219.4,602 237.6,602 237.6,642 219.4,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="1" points="237.6,602 255.8,602 255.8,642 237.6,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="2" points="255.8,602 274,602 274,642 255.8,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="3" points="274,602 292.2,602 292.2,642 274,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="4" points="292.2,602 310.4,602 310.4,642 292.2,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="5" points="310.4,602 328.6,602 328.6,642 310.4,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="6" points="328.6,602 346.8,602 346.8,642 328.6,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="7" points="346.8,602 365,602 365,642 346.8,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="8" points="365,602 383.2,602 383.2,642 365,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="9" points="383.2,602 401.5,602 401.5,642 383.2,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="10" points="401.5,602 419.7,602 419.7,642 401.5,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="11" points="419.7,602 437.9,602 437.9,642 419.7,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="12" points="437.9,602 456.1,602 456.1,642 437.9,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="13" points="456.1,602 474.3,602 474.3,642 456.1,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="14" points="474.3,602 492.5,602 492.5,642 474.3,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="15" points="492.5,602 510.7,602 510.7,642 492.5,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="16" points="510.7,602 528.9,602 528.9,642 510.7,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="17" points="528.9,602 547.1,602 547.1,642 528.9,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="18" points="547.1,602 565.3,602 565.3,642 547.1,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="19" points="565.3,602 583.5,602 583.5,642 565.3,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="20" points="583.5,602 601.7,602 601.7,642 583.5,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="21" points="601.7,602 619.9,602 619.9,642 601.7,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="22" points="619.9,602 638.1,602 638.1,642 619.9,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="23" points="638.1,602 656.3,602 656.3,642 638.1,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="24" points="656.3,602 674.5,602 674.5,642 656.3,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="25" points="674.5,602 692.7,602 692.7,642 674.5,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="26" points="692.7,602 710.9,602 710.9,642 692.7,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="27" points="710.9,602 729.1,602 729.1,642 710.9,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="28" points="729.1,602 747.3,602 747.3,642 729.1,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="29" points="747.3,602 765.5,602 765.5,642 747.3,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="30" points="765.5,602 783.8,602 783.8,642 765.5,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="31" points="783.8,602 802,602 802,642 783.8,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="32" points="802,602 820.2,602 820.2,642 802,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="33" points="820.2,602 838.4,602 838.4,642 820.2,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="34" points="838.4,602 856.6,602 856.6,642 838.4,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="35" points="856.6,602 874.8,602 874.8,642 856.6,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="36" points="874.8,602 893,602 893,642 874.8,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="37" points="893,602 911.2,602 911.2,642 893,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="38" points="911.2,602 929.4,602 929.4,642 911.2,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="39" points="929.4,602 947.6,602 947.6,642 929.4,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="40" points="947.6,602 965.8,602 965.8,642 947.6,642"/>
+      <polygon class="stall" data-row="zone10" data-spot="41" points="965.8,602 984,602 984,642 965.8,642"/>
+    </g>
+    <g class="stall-row" id="zone11" data-spots="39" data-direction="horizontal">
+      <polygon class="stall" data-row="zone11" data-spot="0" points="274,694 292.2,694 292.2,735 274,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="1" points="292.2,694 310.4,694 310.4,735 292.2,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="2" points="310.4,694 328.6,694 328.6,735 310.4,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="3" points="328.6,694 346.8,694 346.8,735 328.6,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="4" points="346.8,694 365,694 365,735 346.8,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="5" points="365,694 383.2,694 383.2,735 365,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="6" points="383.2,694 401.5,694 401.5,735 383.2,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="7" points="401.5,694 419.7,694 419.7,735 401.5,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="8" points="419.7,694 437.9,694 437.9,735 419.7,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="9" points="437.9,694 456.1,694 456.1,735 437.9,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="10" points="456.1,694 474.3,694 474.3,735 456.1,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="11" points="474.3,694 492.5,694 492.5,735 474.3,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="12" points="492.5,694 510.7,694 510.7,735 492.5,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="13" points="510.7,694 528.9,694 528.9,735 510.7,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="14" points="528.9,694 547.1,694 547.1,735 528.9,735"/>
+      <polygon class="stall loading" data-row="zone11" data-spot="15" points="547.1,694 565.3,694 565.3,735 547.1,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="16" points="565.3,694 583.5,694 583.5,735 565.3,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="17" points="583.5,694 601.7,694 601.7,735 583.5,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="18" points="601.7,694 619.9,694 619.9,735 601.7,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="19" points="619.9,694 638.1,694 638.1,735 619.9,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="20" points="638.1,694 656.3,694 656.3,735 638.1,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="21" points="656.3,694 674.5,694 674.5,735 656.3,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="22" points="674.5,694 692.7,694 692.7,735 674.5,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="23" points="692.7,694 710.9,694 710.9,735 692.7,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="24" points="710.9,694 729.1,694 729.1,735 710.9,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="25" points="729.1,694 747.3,694 747.3,735 729.1,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="26" points="747.3,694 765.5,694 765.5,735 747.3,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="27" points="765.5,694 783.8,694 783.8,735 765.5,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="28" points="783.8,694 802,694 802,735 783.8,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="29" points="802,694 820.2,694 820.2,735 802,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="30" points="820.2,694 838.4,694 838.4,735 820.2,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="31" points="838.4,694 856.6,694 856.6,735 838.4,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="32" points="856.6,694 874.8,694 874.8,735 856.6,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="33" points="874.8,694 893,694 893,735 874.8,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="34" points="893,694 911.2,694 911.2,735 893,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="35" points="911.2,694 929.4,694 929.4,735 911.2,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="36" points="929.4,694 947.6,694 947.6,735 929.4,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="37" points="947.6,694 965.8,694 965.8,735 947.6,735"/>
+      <polygon class="stall" data-row="zone11" data-spot="38" points="965.8,694 984,694 984,735 965.8,735"/>
+    </g>
+    <g class="stall-row" id="zone12" data-spots="39" data-direction="horizontal">
+      <polygon class="stall" data-row="zone12" data-spot="0" points="274,735 292.2,735 292.2,776 274,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="1" points="292.2,735 310.4,735 310.4,776 292.2,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="2" points="310.4,735 328.6,735 328.6,776 310.4,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="3" points="328.6,735 346.8,735 346.8,776 328.6,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="4" points="346.8,735 365,735 365,776 346.8,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="5" points="365,735 383.2,735 383.2,776 365,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="6" points="383.2,735 401.5,735 401.5,776 383.2,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="7" points="401.5,735 419.7,735 419.7,776 401.5,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="8" points="419.7,735 437.9,735 437.9,776 419.7,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="9" points="437.9,735 456.1,735 456.1,776 437.9,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="10" points="456.1,735 474.3,735 474.3,776 456.1,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="11" points="474.3,735 492.5,735 492.5,776 474.3,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="12" points="492.5,735 510.7,735 510.7,776 492.5,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="13" points="510.7,735 528.9,735 528.9,776 510.7,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="14" points="528.9,735 547.1,735 547.1,776 528.9,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="15" points="547.1,735 565.3,735 565.3,776 547.1,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="16" points="565.3,735 583.5,735 583.5,776 565.3,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="17" points="583.5,735 601.7,735 601.7,776 583.5,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="18" points="601.7,735 619.9,735 619.9,776 601.7,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="19" points="619.9,735 638.1,735 638.1,776 619.9,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="20" points="638.1,735 656.3,735 656.3,776 638.1,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="21" points="656.3,735 674.5,735 674.5,776 656.3,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="22" points="674.5,735 692.7,735 692.7,776 674.5,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="23" points="692.7,735 710.9,735 710.9,776 692.7,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="24" points="710.9,735 729.1,735 729.1,776 710.9,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="25" points="729.1,735 747.3,735 747.3,776 729.1,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="26" points="747.3,735 765.5,735 765.5,776 747.3,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="27" points="765.5,735 783.8,735 783.8,776 765.5,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="28" points="783.8,735 802,735 802,776 783.8,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="29" points="802,735 820.2,735 820.2,776 802,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="30" points="820.2,735 838.4,735 838.4,776 820.2,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="31" points="838.4,735 856.6,735 856.6,776 838.4,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="32" points="856.6,735 874.8,735 874.8,776 856.6,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="33" points="874.8,735 893,735 893,776 874.8,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="34" points="893,735 911.2,735 911.2,776 893,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="35" points="911.2,735 929.4,735 929.4,776 911.2,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="36" points="929.4,735 947.6,735 947.6,776 929.4,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="37" points="947.6,735 965.8,735 965.8,776 947.6,776"/>
+      <polygon class="stall" data-row="zone12" data-spot="38" points="965.8,735 984,735 984,776 965.8,776"/>
+    </g>
+    <g class="stall-row" id="zone13" data-spots="32" data-direction="horizontal">
+      <polygon class="stall" data-row="zone13" data-spot="0" points="292.2,827 310.4,827 310.4,867 292.2,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="1" points="310.4,827 328.6,827 328.6,867 310.4,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="2" points="328.6,827 346.8,827 346.8,867 328.6,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="3" points="346.8,827 365,827 365,867 346.8,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="4" points="365,827 383.2,827 383.2,867 365,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="5" points="383.2,827 401.5,827 401.5,867 383.2,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="6" points="401.5,827 419.7,827 419.7,867 401.5,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="7" points="419.7,827 437.9,827 437.9,867 419.7,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="8" points="437.9,827 456.1,827 456.1,867 437.9,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="9" points="456.1,827 474.3,827 474.3,867 456.1,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="10" points="474.3,827 492.5,827 492.5,867 474.3,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="11" points="492.5,827 510.7,827 510.7,867 492.5,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="12" points="510.7,827 528.9,827 528.9,867 510.7,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="13" points="528.9,827 547.1,827 547.1,867 528.9,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="14" points="547.1,827 565.3,827 565.3,867 547.1,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="15" points="565.3,827 583.5,827 583.5,867 565.3,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="16" points="583.5,827 601.7,827 601.7,867 583.5,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="17" points="601.7,827 619.9,827 619.9,867 601.7,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="18" points="619.9,827 638.1,827 638.1,867 619.9,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="19" points="638.1,827 656.3,827 656.3,867 638.1,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="20" points="656.3,827 674.5,827 674.5,867 656.3,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="21" points="674.5,827 692.7,827 692.7,867 674.5,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="22" points="692.7,827 710.9,827 710.9,867 692.7,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="23" points="710.9,827 729.1,827 729.1,867 710.9,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="24" points="729.1,827 747.3,827 747.3,867 729.1,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="25" points="747.3,827 765.5,827 765.5,867 747.3,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="26" points="765.5,827 783.8,827 783.8,867 765.5,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="27" points="783.8,827 802,827 802,867 783.8,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="28" points="802,827 820.2,827 820.2,867 802,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="29" points="820.2,827 838.4,827 838.4,867 820.2,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="30" points="838.4,827 856.6,827 856.6,867 838.4,867"/>
+      <polygon class="stall" data-row="zone13" data-spot="31" points="856.6,827 874.8,827 874.8,867 856.6,867"/>
+    </g>
+    <g class="stall-row" id="zone14" data-spots="39" data-direction="vertical">
+      <polygon class="stall" data-row="zone14" data-spot="0" points="1067,108 1106,108 1106,126.4 1067,126.4"/>
+      <polygon class="stall" data-row="zone14" data-spot="1" points="1067,126.4 1106,126.4 1106,144.7 1067,144.7"/>
+      <polygon class="stall" data-row="zone14" data-spot="2" points="1067,144.7 1106,144.7 1106,163.1 1067,163.1"/>
+      <polygon class="stall" data-row="zone14" data-spot="3" points="1067,163.1 1106,163.1 1106,181.4 1067,181.4"/>
+      <polygon class="stall" data-row="zone14" data-spot="4" points="1067,181.4 1106,181.4 1106,199.8 1067,199.8"/>
+      <polygon class="stall" data-row="zone14" data-spot="5" points="1067,199.8 1106,199.8 1106,218.2 1067,218.2"/>
+      <polygon class="stall" data-row="zone14" data-spot="6" points="1067,218.2 1106,218.2 1106,236.5 1067,236.5"/>
+      <polygon class="stall" data-row="zone14" data-spot="7" points="1067,236.5 1106,236.5 1106,254.9 1067,254.9"/>
+      <polygon class="stall" data-row="zone14" data-spot="8" points="1067,254.9 1106,254.9 1106,273.2 1067,273.2"/>
+      <polygon class="stall" data-row="zone14" data-spot="9" points="1067,273.2 1106,273.2 1106,291.6 1067,291.6"/>
+      <polygon class="stall" data-row="zone14" data-spot="10" points="1067,291.6 1106,291.6 1106,309.9 1067,309.9"/>
+      <polygon class="stall" data-row="zone14" data-spot="11" points="1067,309.9 1106,309.9 1106,328.3 1067,328.3"/>
+      <polygon class="stall" data-row="zone14" data-spot="12" points="1067,328.3 1106,328.3 1106,346.7 1067,346.7"/>
+      <polygon class="stall" data-row="zone14" data-spot="13" points="1067,346.7 1106,346.7 1106,365 1067,365"/>
+      <polygon class="stall" data-row="zone14" data-spot="14" points="1067,365 1106,365 1106,383.4 1067,383.4"/>
+      <polygon class="stall" data-row="zone14" data-spot="15" points="1067,383.4 1106,383.4 1106,401.7 1067,401.7"/>
+      <polygon class="stall" data-row="zone14" data-spot="16" points="1067,401.7 1106,401.7 1106,420.1 1067,420.1"/>
+      <polygon class="stall" data-row="zone14" data-spot="17" points="1067,420.1 1106,420.1 1106,438.5 1067,438.5"/>
+      <polygon class="stall" data-row="zone14" data-spot="18" points="1067,438.5 1106,438.5 1106,456.8 1067,456.8"/>
+      <polygon class="stall" data-row="zone14" data-spot="19" points="1067,456.8 1106,456.8 1106,475.2 1067,475.2"/>
+      <polygon class="stall" data-row="zone14" data-spot="20" points="1067,475.2 1106,475.2 1106,493.5 1067,493.5"/>
+      <polygon class="stall" data-row="zone14" data-spot="21" points="1067,493.5 1106,493.5 1106,511.9 1067,511.9"/>
+      <polygon class="stall" data-row="zone14" data-spot="22" points="1067,511.9 1106,511.9 1106,530.3 1067,530.3"/>
+      <polygon class="stall" data-row="zone14" data-spot="23" points="1067,530.3 1106,530.3 1106,548.6 1067,548.6"/>
+      <polygon class="stall" data-row="zone14" data-spot="24" points="1067,548.6 1106,548.6 1106,567 1067,567"/>
+      <polygon class="stall" data-row="zone14" data-spot="25" points="1067,567 1106,567 1106,585.3 1067,585.3"/>
+      <polygon class="stall" data-row="zone14" data-spot="26" points="1067,585.3 1106,585.3 1106,603.7 1067,603.7"/>
+      <polygon class="stall" data-row="zone14" data-spot="27" points="1067,603.7 1106,603.7 1106,622.1 1067,622.1"/>
+      <polygon class="stall" data-row="zone14" data-spot="28" points="1067,622.1 1106,622.1 1106,640.4 1067,640.4"/>
+      <polygon class="stall" data-row="zone14" data-spot="29" points="1067,640.4 1106,640.4 1106,658.8 1067,658.8"/>
+      <polygon class="stall" data-row="zone14" data-spot="30" points="1067,658.8 1106,658.8 1106,677.1 1067,677.1"/>
+      <polygon class="stall" data-row="zone14" data-spot="31" points="1067,677.1 1106,677.1 1106,695.5 1067,695.5"/>
+      <polygon class="stall" data-row="zone14" data-spot="32" points="1067,695.5 1106,695.5 1106,713.8 1067,713.8"/>
+      <polygon class="stall" data-row="zone14" data-spot="33" points="1067,713.8 1106,713.8 1106,732.2 1067,732.2"/>
+      <polygon class="stall" data-row="zone14" data-spot="34" points="1067,732.2 1106,732.2 1106,750.6 1067,750.6"/>
+      <polygon class="stall" data-row="zone14" data-spot="35" points="1067,750.6 1106,750.6 1106,768.9 1067,768.9"/>
+      <polygon class="stall" data-row="zone14" data-spot="36" points="1067,768.9 1106,768.9 1106,787.3 1067,787.3"/>
+      <polygon class="stall" data-row="zone14" data-spot="37" points="1067,787.3 1106,787.3 1106,805.6 1067,805.6"/>
+      <polygon class="stall" data-row="zone14" data-spot="38" points="1067,805.6 1106,805.6 1106,824 1067,824"/>
+    </g>
+  </g>
+
+  <g id="markings">
+    <path class="stall-lines" data-row="zone1" d="M110.8 26L110.8 67M129 26L129 67M147.2 26L147.2 67M165.4 26L165.4 67M183.6 26L183.6 67M201.9 26L201.9 67M220.1 26L220.1 67M238.3 26L238.3 67M256.5 26L256.5 67M274.7 26L274.7 67M292.9 26L292.9 67M311.1 26L311.1 67M329.4 26L329.4 67M347.6 26L347.6 67M365.8 26L365.8 67M384 26L384 67M402.2 26L402.2 67M420.4 26L420.4 67M438.6 26L438.6 67M456.8 26L456.8 67M475.1 26L475.1 67M493.3 26L493.3 67M511.5 26L511.5 67M529.7 26L529.7 67M547.9 26L547.9 67M566.1 26L566.1 67M584.3 26L584.3 67M602.5 26L602.5 67M620.8 26L620.8 67M639 26L639 67M657.2 26L657.2 67M675.4 26L675.4 67M693.6 26L693.6 67M711.8 26L711.8 67M730 26L730 67M748.2 26L748.2 67M766.5 26L766.5 67M784.7 26L784.7 67M802.9 26L802.9 67M821.1 26L821.1 67M839.3 26L839.3 67M857.5 26L857.5 67M875.7 26L875.7 67M893.9 26L893.9 67M912.1 26L912.1 67M930.4 26L930.4 67M948.6 26L948.6 67M966.8 26L966.8 67M985 26L985 67M110.8 67L985 67"/>
+    <path class="stall-lines" data-row="zone2" d="M110.8 67L110.8 108M129 67L129 108M147.2 67L147.2 108M165.4 67L165.4 108M183.6 67L183.6 108M201.9 67L201.9 108M220.1 67L220.1 108M238.3 67L238.3 108M256.5 67L256.5 108M274.7 67L274.7 108M292.9 67L292.9 108M311.1 67L311.1 108M329.4 67L329.4 108M347.6 67L347.6 108M365.8 67L365.8 108M384 67L384 108M402.2 67L402.2 108M420.4 67L420.4 108M438.6 67L438.6 108M456.8 67L456.8 108M475.1 67L475.1 108M493.3 67L493.3 108M511.5 67L511.5 108M529.7 67L529.7 108M547.9 67L547.9 108M566.1 67L566.1 108M584.3 67L584.3 108M602.5 67L602.5 108M620.8 67L620.8 108M639 67L639 108M657.2 67L657.2 108M675.4 67L675.4 108M693.6 67L693.6 108M711.8 67L711.8 108M730 67L730 108M748.2 67L748.2 108M766.5 67L766.5 108M784.7 67L784.7 108M802.9 67L802.9 108M821.1 67L821.1 108M839.3 67L839.3 108M857.5 67L857.5 108M875.7 67L875.7 108M893.9 67L893.9 108M912.1 67L912.1 108M930.4 67L930.4 108M948.6 67L948.6 108M966.8 67L966.8 108M985 67L985 108"/>
+    <path class="stall-lines" data-row="zone3" d="M110.8 160L110.8 201M129 160L129 201M147.2 160L147.2 201M165.4 160L165.4 201M183.6 160L183.6 201M201.9 160L201.9 201M220.1 160L220.1 201M238.3 160L238.3 201M256.5 160L256.5 201M274.7 160L274.7 201M292.9 160L292.9 201M311.1 160L311.1 201M329.4 160L329.4 201M347.6 160L347.6 201M365.8 160L365.8 201M384 160L384 201M402.2 160L402.2 201M420.4 160L420.4 201M438.6 160L438.6 201M456.8 160L456.8 201M475.1 160L475.1 201M493.3 160L493.3 201M511.5 160L511.5 201M529.7 160L529.7 201M547.9 160L547.9 201M566.1 160L566.1 201M584.3 160L584.3 201M602.5 160L602.5 201M620.8 160L620.8 201M639 160L639 201M657.2 160L657.2 201M675.4 160L675.4 201M693.6 160L693.6 201M711.8 160L711.8 201M730 160L730 201M748.2 160L748.2 201M766.5 160L766.5 201M784.7 160L784.7 201M802.9 160L802.9 201M821.1 160L821.1 201M839.3 160L839.3 201M857.5 160L857.5 201M875.7 160L875.7 201M893.9 160L893.9 201M912.1 160L912.1 201M930.4 160L930.4 201M948.6 160L948.6 201M966.8 160L966.8 201M985 160L985 201M110.8 201L985 201"/>
+    <path class="stall-lines" data-row="zone4" d="M110.8 201L110.8 242M129 201L129 242M147.2 201L147.2 242M165.4 201L165.4 242M183.6 201L183.6 242M201.9 201L201.9 242M220.1 201L220.1 242M238.3 201L238.3 242M256.5 201L256.5 242M274.7 201L274.7 242M292.9 201L292.9 242M311.1 201L311.1 242M329.4 201L329.4 242M347.6 201L347.6 242M365.8 201L365.8 242M384 201L384 242M402.2 201L402.2 242M420.4 201L420.4 242M438.6 201L438.6 242M456.8 201L456.8 242M475.1 201L475.1 242M493.3 201L493.3 242M511.5 201L511.5 242M529.7 201L529.7 242M547.9 201L547.9 242M566.1 201L566.1 242M584.3 201L584.3 242M602.5 201L602.5 242M620.8 201L620.8 242M639 201L639 242M657.2 201L657.2 242M675.4 201L675.4 242M693.6 201L693.6 242M711.8 201L711.8 242M730 201L730 242M748.2 201L748.2 242M766.5 201L766.5 242M784.7 201L784.7 242M802.9 201L802.9 242M821.1 201L821.1 242M839.3 201L839.3 242M857.5 201L857.5 242M875.7 201L875.7 242M893.9 201L893.9 242M912.1 201L912.1 242M930.4 201L930.4 242M948.6 201L948.6 242M966.8 201L966.8 242M985 201L985 242"/>
+    <path class="stall-lines" data-row="zone5" d="M110.8 293L110.8 330M129 293L129 330M147.2 293L147.2 330M165.4 293L165.4 330M183.6 293L183.6 330M201.9 293L201.9 330M220.1 293L220.1 330M238.3 293L238.3 330M256.5 293L256.5 330M274.7 293L274.7 330M292.9 293L292.9 330M311.1 293L311.1 330M329.4 293L329.4 330M347.6 293L347.6 330M365.8 293L365.8 330M384 293L384 330M402.2 293L402.2 330M420.4 293L420.4 330M438.6 293L438.6 330M456.8 293L456.8 330M475.1 293L475.1 330M493.3 293L493.3 330M511.5 293L511.5 330M529.7 293L529.7 330M547.9 293L547.9 330M566.1 293L566.1 330M584.3 293L584.3 330M602.5 293L602.5 330M620.8 293L620.8 330M639 293L639 330M657.2 293L657.2 330M675.4 293L675.4 330M693.6 293L693.6 330M711.8 293L711.8 330M730 293L730 330M748.2 293L748.2 330M766.5 293L766.5 330M784.7 293L784.7 330M802.9 293L802.9 330M821.1 293L821.1 330M839.3 293L839.3 330M857.5 293L857.5 330M875.7 293L875.7 330M893.9 293L893.9 330M912.1 293L912.1 330M930.4 293L930.4 330M948.6 293L948.6 330M966.8 293L966.8 330M985 293L985 330M110.8 330L985 330"/>
+    <path class="stall-lines" data-row="zone6" d="M110.8 340L110.8 377M129 340L129 377M147.2 340L147.2 377M165.4 340L165.4 377M183.6 340L183.6 377M201.9 340L201.9 377M220.1 340L220.1 377M238.3 340L238.3 377M256.5 340L256.5 377M274.7 340L274.7 377M292.9 340L292.9 377M311.1 340L311.1 377M329.4 340L329.4 377M347.6 340L347.6 377M365.8 340L365.8 377M384 340L384 377M402.2 340L402.2 377M420.4 340L420.4 377M438.6 340L438.6 377M456.8 340L456.8 377M475.1 340L475.1 377M493.3 340L493.3 377M511.5 340L511.5 377M529.7 340L529.7 377M547.9 340L547.9 377M566.1 340L566.1 377M584.3 340L584.3 377M602.5 340L602.5 377M620.8 340L620.8 377M639 340L639 377M657.2 340L657.2 377M675.4 340L675.4 377M693.6 340L693.6 377M711.8 340L711.8 377M730 340L730 377M748.2 340L748.2 377M766.5 340L766.5 377M784.7 340L784.7 377M802.9 340L802.9 377M821.1 340L821.1 377M839.3 340L839.3 377M857.5 340L857.5 377M875.7 340L875.7 377M893.9 340L893.9 377M912.1 340L912.1 377M930.4 340L930.4 377M948.6 340L948.6 377M966.8 340L966.8 377M985 340L985 377M110.8 340L985 340"/>
+    <path class="stall-lines" data-row="zone7" d="M183 428L183 469M201.2 428L201.2 469M219.4 428L219.4 469M237.6 428L237.6 469M255.8 428L255.8 469M274 428L274 469M292.2 428L292.2 469M310.4 428L310.4 469M328.6 428L328.6 469M346.8 428L346.8 469M365 428L365 469M383.2 428L383.2 469M401.5 428L401.5 469M419.7 428L419.7 469M437.9 428L437.9 469M456.1 428L456.1 469M474.3 428L474.3 469M492.5 428L492.5 469M510.7 428L510.7 469M528.9 428L528.9 469M547.1 428L547.1 469M565.3 428L565.3 469M583.5 428L583.5 469M601.7 428L601.7 469M619.9 428L619.9 469M638.1 428L638.1 469M656.3 428L656.3 469M674.5 428L674.5 469M692.7 428L692.7 469M710.9 428L710.9 469M729.1 428L729.1 469M747.3 428L747.3 469M765.5 428L765.5 469M783.8 428L783.8 469M802 428L802 469M820.2 428L820.2 469M838.4 428L838.4 469M856.6 428L856.6 469M874.8 428L874.8 469M893 428L893 469M911.2 428L911.2 469M929.4 428L929.4 469M947.6 428L947.6 469M965.8 428L965.8 469M984 428L984 469M183 469L984 469"/>
+    <path class="stall-lines" data-row="zone8" d="M183 469L183 510M201.2 469L201.2 510M219.4 469L219.4 510M237.6 469L237.6 510M255.8 469L255.8 510M274 469L274 510M292.2 469L292.2 510M310.4 469L310.4 510M328.6 469L328.6 510M346.8 469L346.8 510M365 469L365 510M383.2 469L383.2 510M401.5 469L401.5 510M419.7 469L419.7 510M437.9 469L437.9 510M456.1 469L456.1 510M474.3 469L474.3 510M492.5 469L492.5 510M510.7 469L510.7 510M528.9 469L528.9 510M547.1 469L547.1 510M565.3 469L565.3 510M583.5 469L583.5 510M601.7 469L601.7 510M619.9 469L619.9 510M638.1 469L638.1 510M656.3 469L656.3 510M674.5 469L674.5 510M692.7 469L692.7 510M710.9 469L710.9 510M729.1 469L729.1 510M747.3 469L747.3 510M765.5 469L765.5 510M783.8 469L783.8 510M802 469L802 510M820.2 469L820.2 510M838.4 469L838.4 510M856.6 469L856.6 510M874.8 469L874.8 510M893 469L893 510M911.2 469L911.2 510M929.4 469L929.4 510M947.6 469L947.6 510M965.8 469L965.8 510M984 469L984 510"/>
+    <path class="stall-lines" data-row="zone9" d="M219.4 563L219.4 602M237.6 563L237.6 602M255.8 563L255.8 602M274 563L274 602M292.2 563L292.2 602M310.4 563L310.4 602M328.6 563L328.6 602M346.8 563L346.8 602M365 563L365 602M383.2 563L383.2 602M401.5 563L401.5 602M419.7 563L419.7 602M437.9 563L437.9 602M456.1 563L456.1 602M474.3 563L474.3 602M492.5 563L492.5 602M510.7 563L510.7 602M528.9 563L528.9 602M547.1 563L547.1 602M565.3 563L565.3 602M583.5 563L583.5 602M601.7 563L601.7 602M619.9 563L619.9 602M638.1 563L638.1 602M656.3 563L656.3 602M674.5 563L674.5 602M692.7 563L692.7 602M710.9 563L710.9 602M729.1 563L729.1 602M747.3 563L747.3 602M765.5 563L765.5 602M783.8 563L783.8 602M802 563L802 602M820.2 563L820.2 602M838.4 563L838.4 602M856.6 563L856.6 602M874.8 563L874.8 602M893 563L893 602M911.2 563L911.2 602M929.4 563L929.4 602M947.6 563L947.6 602M965.8 563L965.8 602M984 563L984 602M219.4 602L984 602"/>
+    <path class="stall-lines" data-row="zone10" d="M219.4 602L219.4 642M237.6 602L237.6 642M255.8 602L255.8 642M274 602L274 642M292.2 602L292.2 642M310.4 602L310.4 642M328.6 602L328.6 642M346.8 602L346.8 642M365 602L365 642M383.2 602L383.2 642M401.5 602L401.5 642M419.7 602L419.7 642M437.9 602L437.9 642M456.1 602L456.1 642M474.3 602L474.3 642M492.5 602L492.5 642M510.7 602L510.7 642M528.9 602L528.9 642M547.1 602L547.1 642M565.3 602L565.3 642M583.5 602L583.5 642M601.7 602L601.7 642M619.9 602L619.9 642M638.1 602L638.1 642M656.3 602L656.3 642M674.5 602L674.5 642M692.7 602L692.7 642M710.9 602L710.9 642M729.1 602L729.1 642M747.3 602L747.3 642M765.5 602L765.5 642M783.8 602L783.8 642M802 602L802 642M820.2 602L820.2 642M838.4 602L838.4 642M856.6 602L856.6 642M874.8 602L874.8 642M893 602L893 642M911.2 602L911.2 642M929.4 602L929.4 642M947.6 602L947.6 642M965.8 602L965.8 642M984 602L984 642"/>
+    <path class="stall-lines" data-row="zone11" d="M274 694L274 735M292.2 694L292.2 735M310.4 694L310.4 735M328.6 694L328.6 735M346.8 694L346.8 735M365 694L365 735M383.2 694L383.2 735M401.5 694L401.5 735M419.7 694L419.7 735M437.9 694L437.9 735M456.1 694L456.1 735M474.3 694L474.3 735M492.5 694L492.5 735M510.7 694L510.7 735M528.9 694L528.9 735M547.1 694L547.1 735M565.3 694L565.3 735M583.5 694L583.5 735M601.7 694L601.7 735M619.9 694L619.9 735M638.1 694L638.1 735M656.3 694L656.3 735M674.5 694L674.5 735M692.7 694L692.7 735M710.9 694L710.9 735M729.1 694L729.1 735M747.3 694L747.3 735M765.5 694L765.5 735M783.8 694L783.8 735M802 694L802 735M820.2 694L820.2 735M838.4 694L838.4 735M856.6 694L856.6 735M874.8 694L874.8 735M893 694L893 735M911.2 694L911.2 735M929.4 694L929.4 735M947.6 694L947.6 735M965.8 694L965.8 735M984 694L984 735M274 735L984 735"/>
+    <path class="stall-lines" data-row="zone12" d="M274 735L274 776M292.2 735L292.2 776M310.4 735L310.4 776M328.6 735L328.6 776M346.8 735L346.8 776M365 735L365 776M383.2 735L383.2 776M401.5 735L401.5 776M419.7 735L419.7 776M437.9 735L437.9 776M456.1 735L456.1 776M474.3 735L474.3 776M492.5 735L492.5 776M510.7 735L510.7 776M528.9 735L528.9 776M547.1 735L547.1 776M565.3 735L565.3 776M583.5 735L583.5 776M601.7 735L601.7 776M619.9 735L619.9 776M638.1 735L638.1 776M656.3 735L656.3 776M674.5 735L674.5 776M692.7 735L692.7 776M710.9 735L710.9 776M729.1 735L729.1 776M747.3 735L747.3 776M765.5 735L765.5 776M783.8 735L783.8 776M802 735L802 776M820.2 735L820.2 776M838.4 735L838.4 776M856.6 735L856.6 776M874.8 735L874.8 776M893 735L893 776M911.2 735L911.2 776M929.4 735L929.4 776M947.6 735L947.6 776M965.8 735L965.8 776M984 735L984 776"/>
+    <path class="stall-lines" data-row="zone13" d="M292.2 827L292.2 867M310.4 827L310.4 867M328.6 827L328.6 867M346.8 827L346.8 867M365 827L365 867M383.2 827L383.2 867M401.5 827L401.5 867M419.7 827L419.7 867M437.9 827L437.9 867M456.1 827L456.1 867M474.3 827L474.3 867M492.5 827L492.5 867M510.7 827L510.7 867M528.9 827L528.9 867M547.1 827L547.1 867M565.3 827L565.3 867M583.5 827L583.5 867M601.7 827L601.7 867M619.9 827L619.9 867M638.1 827L638.1 867M656.3 827L656.3 867M674.5 827L674.5 867M692.7 827L692.7 867M710.9 827L710.9 867M729.1 827L729.1 867M747.3 827L747.3 867M765.5 827L765.5 867M783.8 827L783.8 867M802 827L802 867M820.2 827L820.2 867M838.4 827L838.4 867M856.6 827L856.6 867M874.8 827L874.8 867M292.2 867L874.8 867"/>
+    <path class="stall-lines" data-row="zone14" d="M1067 108L1106 108M1067 126.4L1106 126.4M1067 144.7L1106 144.7M1067 163.1L1106 163.1M1067 181.4L1106 181.4M1067 199.8L1106 199.8M1067 218.2L1106 218.2M1067 236.5L1106 236.5M1067 254.9L1106 254.9M1067 273.2L1106 273.2M1067 291.6L1106 291.6M1067 309.9L1106 309.9M1067 328.3L1106 328.3M1067 346.7L1106 346.7M1067 365L1106 365M1067 383.4L1106 383.4M1067 401.7L1106 401.7M1067 420.1L1106 420.1M1067 438.5L1106 438.5M1067 456.8L1106 456.8M1067 475.2L1106 475.2M1067 493.5L1106 493.5M1067 511.9L1106 511.9M1067 530.3L1106 530.3M1067 548.6L1106 548.6M1067 567L1106 567M1067 585.3L1106 585.3M1067 603.7L1106 603.7M1067 622.1L1106 622.1M1067 640.4L1106 640.4M1067 658.8L1106 658.8M1067 677.1L1106 677.1M1067 695.5L1106 695.5M1067 713.8L1106 713.8M1067 732.2L1106 732.2M1067 750.6L1106 750.6M1067 768.9L1106 768.9M1067 787.3L1106 787.3M1067 805.6L1106 805.6M1067 824L1106 824M1106 108L1106 824"/>
+  </g>
+
+  <g id="entrances">
+    <circle class="entrance" cx="1040" cy="12" r="12" data-label="edge-n"/>
+    <circle class="entrance" cx="104" cy="12" r="12" data-label="west road"/>
+    <circle class="entrance" cx="102" cy="134" r="12" data-label="west road"/>
+    <circle class="entrance" cx="103" cy="267" r="12" data-label="west road"/>
+    <circle class="entrance" cx="106" cy="402" r="12" data-label="west road"/>
+    <circle class="entrance" cx="150" cy="536" r="12" data-label="west road"/>
+    <circle class="entrance" cx="219" cy="668" r="12" data-label="west road"/>
+    <circle class="entrance" cx="270" cy="801" r="12" data-label="west road"/>
+  </g>
+</svg>

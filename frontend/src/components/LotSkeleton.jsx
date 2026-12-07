@@ -25,7 +25,7 @@ export default function LotSkeleton({ skeleton, outlineColor, stallColor }) {
           {row.stalls.map((stall) => (
             <polygon
               key={stall.spot}
-              className={`stall${stall.skip ? ' skip' : ''}${stall.ada ? ' ada' : ''}`}
+              className={`stall${stall.skip ? ' skip' : ''}${stall.ada ? ' ada' : ''}${stall.loading ? ' loading' : ''}`}
               data-spot={stall.spot}
               points={toAttr(stall.points)}
             />

@@ -1093,11 +1093,6 @@ body {
   stroke-dasharray: 1 1;
 }
 
-.lot-skeleton .stall.ada {
-  fill: #2563eb;
-  fill-opacity: 0.5;
-}
-
 /* Skeletons with painted stall lines (a #markings layer): the lines show the stalls,
    stall boxes stay invisible, and skipped spots read as planters. */
 .lot-skeleton.has-markings .stall {
@@ -1107,6 +1102,18 @@ body {
 
 .lot-skeleton.has-markings .stall.skip {
   fill: #15803d;
+  fill-opacity: 1;
+}
+
+/* Special stalls keep their color whether or not the lot has painted stall lines,
+   so these rules sit after the .has-markings ones. */
+.lot-skeleton .stall.ada {
+  fill: #2563eb;
+  fill-opacity: 0.5;
+}
+
+.lot-skeleton .stall.loading {
+  fill: #94a3b8;
   fill-opacity: 1;
 }
 

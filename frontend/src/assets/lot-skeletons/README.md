@@ -11,6 +11,26 @@ How to make one: [`docs/lot-skeleton-svg-guide.md`](../../../../docs/lot-skeleto
    the SVG parses, and each row has the number of stalls its `data-spots` says.
 
 No code changes are needed: selecting the lot now zooms the map in and draws the skeleton.
+
+## Special stalls
+
+Add a second class to a stall's `<polygon>` to mark it. Keep the stall where it is in its row,
+so spot numbers stay aligned:
+
+| Class | Use for | Map shows |
+|---|---|---|
+| `stall skip` | Not a real stall (planter, pole, striped area) | Dashed outline, or green planter on lots with painted lines |
+| `stall ada` | Handicap (wheelchair-symbol) stall | Blue |
+| `stall loading` | Loading zone | Solid gray |
+
+For example, to make spot 3 of `zone2` a handicap stall:
+
+```xml
+<polygon class="stall ada" data-row="zone2" data-spot="3" points="..."/>
+```
+
+Save the file and reload the page; editing an existing SVG needs no restart.
+(A **new** SVG does: run `docker restart flocklite-frontend` so Vite sees it.)
 Lots without a file keep the normal behavior (outlined, no zoom).
 
 ## Status
