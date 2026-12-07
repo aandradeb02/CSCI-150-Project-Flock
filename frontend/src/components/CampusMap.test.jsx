@@ -39,7 +39,7 @@ describe('CampusMap', () => {
     expect(student.querySelector('.lot-shape')).toHaveAttribute('fill', '#16a34a');
     expect(staff.querySelector('.lot-shape')).toHaveAttribute('fill', '#eab308');
     expect(updating.querySelector('.lot-shape')).toHaveAttribute('fill', '#64748b');
-    expect(updating.querySelectorAll('text')[1]).toHaveTextContent('Updating...');
+    expect(updating.querySelectorAll('text')[1]).toHaveTextContent('Unavailable');
   });
 
   it('passes the lot to onSelectLot when its shape is clicked', async () => {

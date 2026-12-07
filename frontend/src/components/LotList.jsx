@@ -1,10 +1,11 @@
 
 import { RefreshCw, ChevronRight, Clock, Star } from 'lucide-react';
-import { isLotUpdating, isStaffLot, getStatusBarColor } from '../services/lotStatus';
+import { isLotUpdating, isLotUnavailable, isStaffLot, getStatusBarColor } from '../services/lotStatus';
 
 // Lot status card. With onSelectLot it is tappable and opens that lot's forecast.
 export function LotCard({ lot, onSelectLot, isFavorite = false, onToggleFavorite }) {
-  const isUpdating = isLotUpdating(lot);
+  const isUnavailable = isLotUnavailable(lot);
+  const isUpdating = isUnavailable || isLotUpdating(lot);
   const barColor = getStatusBarColor(lot);
   const openPct = isUpdating ? null : 100 - lot.percentFull;
 
@@ -35,7 +36,9 @@ export function LotCard({ lot, onSelectLot, isFavorite = false, onToggleFavorite
           </div>
 
           <div className="lot-pct-box">
-            {isUpdating ? (
+            {isUnavailable ? (
+              <span className="unavailable-badge">Unavailable</span>
+            ) : isUpdating ? (
               <span className="updating-badge">Still Updating...</span>
             ) : (
               <div className="pct-stack">
@@ -51,7 +54,7 @@ export function LotCard({ lot, onSelectLot, isFavorite = false, onToggleFavorite
         {/* Reversed Status Progress Bar: Width = % Full */}
         <div
           className="progress-track"
-          title={isUpdating ? 'Updating' : `${lot.percentFull}% Full`}
+          title={isUnavailable ? 'Unavailable' : isUpdating ? 'Updating' : `${lot.percentFull}% Full`}
         >
           <div
             className="progress-fill"

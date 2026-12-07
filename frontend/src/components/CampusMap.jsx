@@ -3,7 +3,7 @@ import { Flame } from 'lucide-react';
 import CampusMapBase from './CampusMapBase';
 import LotSkeleton from './LotSkeleton';
 import { getLotLabelLayout } from '../services/lotLabelLayout';
-import { isLotUpdating, getMapPolygonColor } from '../services/lotStatus';
+import { isLotUpdating, isLotUnavailable, getMapPolygonColor, MAP_UNAVAILABLE_COLOR } from '../services/lotStatus';
 import { MAP_WIDTH, MAP_HEIGHT, FULL_VIEW_BOX, LOT_ZOOM, getFocusViewBox } from '../services/mapView';
 import { getLotHeatZone } from '../services/lotHeatZone';
 import { hasLotSkeleton, fitSkeletonToLot } from '../services/lotSkeleton';
@@ -28,7 +28,7 @@ function MapLot({ lot, onSelectLot, selected, showHeatZones, skeleton }) {
   const isUpdating = isLotUpdating(lot);
   const { points, label } = lot.coordinates;
   const layout = getLotLabelLayout(lot.coordinates);
-  const statusText = isUpdating ? 'Updating...' : `${lot.percentFull}% Full`;
+  const statusText = isUpdating || isLotUnavailable(lot) ? 'Unavailable' : `${lot.percentFull}% Full`;
   const codeLength = layout.fitLength(lot.code, layout.codeSize, layout.codeDy);
   const statusLength = layout.fitLength(statusText, layout.statusSize, layout.statusDy);
 
@@ -157,7 +157,7 @@ export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZo
           <i className="dot" style={{ background: '#eab308' }} /> Yellow Staff Permit
         </span>
         <span className="legend-item">
-          <i className="dot" style={{ background: '#64748b' }} /> Still Updating
+          <i className="dot" style={{ background: MAP_UNAVAILABLE_COLOR }} /> Unavailable
         </span>
       </div>
 

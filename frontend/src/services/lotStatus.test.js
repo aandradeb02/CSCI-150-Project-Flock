@@ -4,7 +4,10 @@ import {
   isStaffLot,
   getOccupancyColor,
   getStatusBarColor,
-  getMapPolygonColor
+  getMapPolygonColor,
+  isLotUnavailable,
+  UNAVAILABLE_COLOR,
+  MAP_UNAVAILABLE_COLOR
 } from './lotStatus';
 
 const GREEN = '#22c55e';
@@ -82,5 +85,22 @@ describe('getMapPolygonColor', () => {
   it('matches the permit color, not the occupancy', () => {
     expect(getMapPolygonColor({ status: 'OK', percentFull: 95, permitType: 'Staff' })).toBe(YELLOW);
     expect(getMapPolygonColor({ status: 'OK', percentFull: 95, permitType: 'Student' })).toBe(PERMIT_GREEN);
+  });
+});
+
+describe('unavailable lots', () => {
+  const closed = { percentFull: 40, status: 'OK', permitType: 'Student', unavailable: true };
+
+  it('is detected from the unavailable flag', () => {
+    expect(isLotUnavailable(closed)).toBe(true);
+    expect(isLotUnavailable({ percentFull: 40 })).toBe(false);
+    expect(isLotUnavailable(null)).toBe(false);
+  });
+
+  it('uses red on the status bar and the same grey as updating lots on the map', () => {
+    expect(getStatusBarColor(closed)).toBe(UNAVAILABLE_COLOR);
+    expect(getMapPolygonColor(closed)).toBe(MAP_UNAVAILABLE_COLOR);
+    expect(getMapPolygonColor({ status: 'UPDATING', percentFull: null })).toBe(MAP_UNAVAILABLE_COLOR);
+    expect(MAP_UNAVAILABLE_COLOR).toBe(GREY);
   });
 });
