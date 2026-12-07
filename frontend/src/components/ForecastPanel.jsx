@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, Clock, CalendarDays, CircleParking, Car, Ban, AlertTriangle } from 'lucide-react';
 import { LotCard } from './LotList';
 import { CampusMapSvg } from './CampusMap';
-import { isLotUpdating, getOccupancyColor } from '../services/lotStatus';
+import { isLotUpdating, isLotUnavailable, getOccupancyColor } from '../services/lotStatus';
 import { getFocusViewBox } from '../services/mapView';
 import { toClockHourLabel } from '../services/forecastLabels';
 
@@ -29,7 +29,7 @@ function HourlyCard({ lot, forecast }) {
   const now = useCurrentTime();
   const hourly = forecast.map((item) => ({ ...item, label: toClockHourLabel(item.label, now) }));
   const peak = hourly.reduce((max, item) => (!max || item.pctFull > max.pctFull ? item : max), null);
-  const columns = isLotUpdating(lot) ? hourly : [{ label: 'Now', pctFull: lot.percentFull }, ...hourly];
+  const columns = isLotUpdating(lot) || isLotUnavailable(lot) ? hourly : [{ label: 'Now', pctFull: lot.percentFull }, ...hourly];
 
   return (
     <section className="wx-card" aria-label="Hourly forecast">

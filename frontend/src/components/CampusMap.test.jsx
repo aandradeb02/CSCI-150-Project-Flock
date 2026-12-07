@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import CampusMap, { CampusMapSvg } from './CampusMap';
 import { loadLotSkeleton } from '../services/lotSkeleton';
@@ -39,7 +39,7 @@ describe('CampusMap', () => {
     expect(student.querySelector('.lot-shape')).toHaveAttribute('fill', '#16a34a');
     expect(staff.querySelector('.lot-shape')).toHaveAttribute('fill', '#eab308');
     expect(updating.querySelector('.lot-shape')).toHaveAttribute('fill', '#64748b');
-    expect(updating.querySelectorAll('text')[1]).toHaveTextContent('Updating...');
+    expect(updating.querySelectorAll('text')[1]).toHaveTextContent('Unavailable');
   });
 
   it('passes the lot to onSelectLot when its shape is clicked', async () => {
@@ -62,6 +62,28 @@ describe('CampusMap: heat zones', () => {
     expect(student.querySelector('.lot-shape')).toHaveAttribute('stroke', '#16a34a');
     expect(staff.querySelector('.lot-shape')).toHaveAttribute('fill', '#059669');
     expect(staff.querySelector('.lot-shape')).toHaveAttribute('stroke', '#eab308');
+  });
+
+  it('has no toggle unless onToggleHeatZones is passed', () => {
+    render(<CampusMap lots={[STUDENT_LOT]} onSelectLot={() => {}} />);
+    expect(screen.queryByRole('button', { name: /heat zones/i })).not.toBeInTheDocument();
+  });
+
+  it('shows a flame toggle in the panel header that reflects and flips the state', async () => {
+    const onToggleHeatZones = vi.fn();
+    const props = { lots: [STUDENT_LOT], onSelectLot: () => {}, onToggleHeatZones };
+    const { rerender } = render(<CampusMap {...props} />);
+
+    const off = screen.getByRole('button', { name: 'Show heat zones' });
+    expect(off).toHaveAttribute('aria-pressed', 'false');
+    expect(off.closest('.panel-header')).not.toBeNull();
+    await userEvent.click(off);
+    expect(onToggleHeatZones).toHaveBeenCalledTimes(1);
+
+    rerender(<CampusMap {...props} showHeatZones />);
+    const on = screen.getByRole('button', { name: 'Hide heat zones' });
+    expect(on).toHaveAttribute('aria-pressed', 'true');
+    expect(on).toHaveClass('active');
   });
 
   it('keeps the status text white', () => {

@@ -19,33 +19,53 @@ const menu = () => screen.queryByRole('navigation', { name: 'Main menu' });
 const button = (name) => screen.getByRole('button', { name });
 
 describe('Navbar: desktop', () => {
-  it('shows the permit filter, account, and admin inline with no hamburger', () => {
+  it('keeps the options behind the hamburger until it is opened', async () => {
     renderNavbar();
+    expect(menu()).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Account' })).not.toBeInTheDocument();
+    expect(button('Open menu')).toHaveAttribute('aria-expanded', 'false');
+
+    await userEvent.click(button('Open menu'));
+    expect(menu()).toHaveClass('open');
     expect(button('All Lots')).toBeInTheDocument();
     expect(button('Green (General)')).toBeInTheDocument();
     expect(button('Yellow (Staff)')).toBeInTheDocument();
     expect(button('Account')).toBeInTheDocument();
     expect(button('Admin')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Open menu' })).not.toBeInTheDocument();
   });
 
-  it('highlights the active permit', () => {
+  it('shows the full title on desktop', () => {
+    renderNavbar();
+    expect(screen.getByRole('heading', { name: 'Fresno State Parking Lot Occupancy' })).toBeInTheDocument();
+  });
+
+  it('has no heat zone toggle in the menu', async () => {
+    renderNavbar();
+    await userEvent.click(button('Open menu'));
+    expect(screen.queryByRole('button', { name: /heat zones/i })).not.toBeInTheDocument();
+  });
+
+  it('highlights the active permit', async () => {
     renderNavbar({ permitFilter: 'Student' });
+    await userEvent.click(button('Open menu'));
     expect(button('Green (General)')).toHaveClass('active');
     expect(button('All Lots')).not.toHaveClass('active');
   });
 
-  it('shows the signed-in username in place of Account', () => {
+  it('shows the signed-in username in place of Account', async () => {
     renderNavbar({ currentUser: { username: 'bulldog_student' } });
+    await userEvent.click(button('Open menu'));
     expect(button('bulldog_student')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Account' })).not.toBeInTheDocument();
   });
 
-  it('passes clicks through to the handlers', async () => {
+  it('passes clicks through to the handlers and closes the menu', async () => {
     const { onPermitChange, onOpenAccount, onOpenAdmin } = renderNavbar();
-    await userEvent.click(button('Yellow (Staff)'));
-    await userEvent.click(button('Account'));
-    await userEvent.click(button('Admin'));
+    for (const name of ['Yellow (Staff)', 'Account', 'Admin']) {
+      await userEvent.click(button('Open menu'));
+      await userEvent.click(button(name));
+      expect(menu()).not.toBeInTheDocument();
+    }
     expect(onPermitChange).toHaveBeenCalledWith('Staff');
     expect(onOpenAccount).toHaveBeenCalledTimes(1);
     expect(onOpenAdmin).toHaveBeenCalledTimes(1);

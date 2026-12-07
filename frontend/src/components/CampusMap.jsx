@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
+import { Flame } from 'lucide-react';
 import CampusMapBase from './CampusMapBase';
 import LotSkeleton from './LotSkeleton';
 import { getLotLabelLayout } from '../services/lotLabelLayout';
-import { isLotUpdating, getMapPolygonColor } from '../services/lotStatus';
+import { isLotUpdating, isLotUnavailable, getMapPolygonColor, MAP_UNAVAILABLE_COLOR } from '../services/lotStatus';
 import { MAP_WIDTH, MAP_HEIGHT, FULL_VIEW_BOX, LOT_ZOOM, getFocusViewBox } from '../services/mapView';
 import { getLotHeatZone } from '../services/lotHeatZone';
 import { hasLotSkeleton, fitSkeletonToLot } from '../services/lotSkeleton';
@@ -27,7 +28,7 @@ function MapLot({ lot, onSelectLot, selected, showHeatZones, skeleton }) {
   const isUpdating = isLotUpdating(lot);
   const { points, label } = lot.coordinates;
   const layout = getLotLabelLayout(lot.coordinates);
-  const statusText = isUpdating ? 'Updating...' : `${lot.percentFull}% Full`;
+  const statusText = isUpdating || isLotUnavailable(lot) ? 'Unavailable' : `${lot.percentFull}% Full`;
   const codeLength = layout.fitLength(lot.code, layout.codeSize, layout.codeDy);
   const statusLength = layout.fitLength(statusText, layout.statusSize, layout.statusDy);
 
@@ -113,7 +114,7 @@ export function CampusMapSvg({ lots, onSelectLot, selectedLotId = null, showHeat
 
 // Right Column: Customized Fresno State Static Parking Map
 // Selecting a lot that has a skeleton zooms the map in on it; deselecting zooms back out.
-export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZones }) {
+export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZones = false, onToggleHeatZones }) {
   const selectedLot = lots.find((lot) => lot.id === selectedLotId);
   const zoomLot = selectedLot?.coordinates && hasLotSkeleton(selectedLot.code) ? selectedLot : null;
   const viewBox = useAnimatedViewBox(
@@ -131,6 +132,19 @@ export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZo
               : 'Click any highlighted lot on the map to view its occupancy forecast'}
           </p>
         </div>
+
+        {onToggleHeatZones && (
+          <button
+            type="button"
+            className={`icon-btn heat-toggle ${showHeatZones ? 'active' : ''}`}
+            aria-label={showHeatZones ? 'Hide heat zones' : 'Show heat zones'}
+            title={showHeatZones ? 'Hide heat zones' : 'Show heat zones'}
+            aria-pressed={showHeatZones}
+            onClick={onToggleHeatZones}
+          >
+            <Flame size={20} />
+          </button>
+        )}
       </div>
 
       {/* Map Legend */}
@@ -143,7 +157,7 @@ export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZo
           <i className="dot" style={{ background: '#eab308' }} /> Yellow Staff Permit
         </span>
         <span className="legend-item">
-          <i className="dot" style={{ background: '#64748b' }} /> Still Updating
+          <i className="dot" style={{ background: MAP_UNAVAILABLE_COLOR }} /> Unavailable
         </span>
       </div>
 

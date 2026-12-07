@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { INITIAL_LOTS } from './mocks/mockData';
-import { fetchParkingLots } from './services/parkingService';
+import { fetchParkingLots, uploadLotImage, DATA_SOURCE, API_BASE } from './services/parkingService';
 import { loadSavedUser, saveUser, clearSavedUser } from './services/userStorage';
 import Navbar from './components/Navbar';
 import LotList from './components/LotList';
@@ -9,8 +9,12 @@ import CampusMap from './components/CampusMap';
 import ForecastPanel from './components/ForecastPanel';
 import AccountModal from './components/AccountModal';
 import AdminModal from './components/AdminModal';
-import DemoToolbar from './components/DemoToolbar';
+import AdminPanel from './components/AdminPanel';
 import useIsMobile from './hooks/useIsMobile';
+
+// Fixed load delay used only in mock mode (VITE_USE_MOCK unset), ignored by the live API
+const MOCK_DELAY_MS = 200;
+const MAX_LOG_LINES = 100;
 
 export default function App() {
   // Core Data States
@@ -43,33 +47,28 @@ export default function App() {
   }
 }, [favoriteLotId]);
 
-  // Admin State
+  // Admin State: the full-screen admin panel opens after a successful admin login.
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [showAdminPanel, setShowAdminPanel] = useState(false);
+  // Ids of lots marked unavailable by an admin, as { [lotId]: true }. Kept apart from `lots`
+  // so a data refresh does not wipe them out. Frontend only for now: resets on reload.
+  const [unavailableLots, setUnavailableLots] = useState({});
 
-  // Demo Control Toolbar State (Hidden by default; toggled via SHIFT + D)
-  const [simulatedDelayMs, setSimulatedDelayMs] = useState(200);
-  const [showDemoPanel, setShowDemoPanel] = useState(false);
+  // Connection status shown in the admin panel's System tab
+  const [connection, setConnection] = useState({
+    lastLoadedAt: null,
+    lastLoadMs: null,
+    lastError: null,
+    lastErrorAt: null
+  });
 
   const appendSystemLog = (msg) => {
     const time = new Date().toLocaleTimeString();
-    setSystemLogs((prev) => [`[${time}] ${msg}`, ...prev.slice(0, 14)]);
+    setSystemLogs((prev) => [`[${time}] ${msg}`, ...prev.slice(0, MAX_LOG_LINES - 1)]);
   };
 
-  // Listen for SHIFT + D to toggle Demo Controls
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      const tag = e.target?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
-        return;
-      }
-      if (e.shiftKey && (e.key === 'D' || e.key === 'd')) {
-        e.preventDefault();
-        setShowDemoPanel((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  const recordError = (message) =>
+    setConnection((prev) => ({ ...prev, lastError: message, lastErrorAt: new Date() }));
 
   useEffect(() => {
     const hasSeenPrompt = localStorage.getItem('flocklite_seen_onboarding');
@@ -83,13 +82,13 @@ export default function App() {
     loadLots();
   }, []);
 
-  // Fetch Parking Lots with Simulated Delay and Error Handling
-  // This function is supposed to load parking lot data from the backend
-  const loadLots = (delayOverride = simulatedDelayMs, updatedLots = lots) => {
+  // Load parking lot occupancy from the backend (or mock data), with the 15s timeout and error handling
+  const loadLots = (updatedLots = lots) => {
+    const startedAt = performance.now();
     setLoading(true);
     setTimeoutError(null);
     fetchParkingLots({
-      simulatedDelayMs: delayOverride,
+      simulatedDelayMs: MOCK_DELAY_MS,
       customLots: updatedLots,
       permitFilter,
       onSystemLog: appendSystemLog
@@ -97,40 +96,56 @@ export default function App() {
       .then((data) => {
         setLots(data);
         setLoading(false);
+        setConnection((prev) => ({
+          ...prev,
+          lastLoadedAt: new Date(),
+          lastLoadMs: Math.round(performance.now() - startedAt)
+        }));
       })
       .catch((err) => {
         setLoading(false);
         setTimeoutError(err.message);
+        recordError(err.message);
         appendSystemLog(`[TIMEOUT] ${err.message}`);
       });
   };
 
   const handlePermitChange = (newPermit) => {
     setPermitFilter(newPermit);
-    loadLots(simulatedDelayMs, lots);
+    loadLots();
   };
 
-  const handleDelayChange = (delayMs) => {
-    setSimulatedDelayMs(delayMs);
-    loadLots(delayMs, lots);
-  };
-
-  // Toggle a lot between 'OK' and 'UPDATING'
-  const toggleLotUpdatingState = (lotId) => {
-    const nextLots = lots.map((lot) => {
-      if (lot.id !== lotId) return lot;
-      const nextStatus = lot.status === 'UPDATING' ? 'OK' : 'UPDATING';
-      return {
-        ...lot,
-        status: nextStatus,
-        percentFull: nextStatus === 'OK' ? 64 : null
-      };
+  // Admin: mark a lot unavailable or available again
+  const handleSetAvailability = (lotId, available) => {
+    const lot = lots.find((l) => l.id === lotId);
+    setUnavailableLots((prev) => {
+      const next = { ...prev };
+      if (available) delete next[lotId];
+      else next[lotId] = true;
+      return next;
     });
-    setLots(nextLots);
-    appendSystemLog(`[DEMO] Toggled ${lotId} status.`);
+    appendSystemLog(`[ADMIN] Marked ${lot?.code ?? lotId} ${available ? 'available' : 'unavailable'}.`);
   };
 
-  const filteredLots = lots.filter((lot) =>
+  // Admin: send an aerial image to the backend image processor, then reload the lots so the map updates
+  const handleUploadImage = async (lotCode, imageFile) => {
+    try {
+      const result = await uploadLotImage(lotCode, imageFile);
+      appendSystemLog(`[ADMIN] Processed image for ${result.lot}: ${result.available}/${result.total_spaces} open.`);
+      loadLots();
+      return result;
+    } catch (err) {
+      recordError(`Upload failed for ${lotCode}: ${err.message}`);
+      appendSystemLog(`[ADMIN] Upload failed for ${lotCode}: ${err.message}`);
+      throw err;
+    }
+  };
+
+  const displayLots = lots.map((lot) =>
+    unavailableLots[lot.id] ? { ...lot, unavailable: true } : lot
+  );
+
+  const filteredLots = displayLots.filter((lot) =>
     permitFilter === 'All' ? true : (lot.permitType || '').toLowerCase() === permitFilter.toLowerCase()
   );
 
@@ -179,8 +194,6 @@ const toggleFavorite = (lotId) => {
         currentUser={currentUser}
         onOpenAccount={() => setShowAccountModal(true)}
         onOpenAdmin={() => setShowAdminModal(true)}
-        showHeatZones={showHeatZones}
-        onToggleHeatZones={() => setShowHeatZones((prev) => !prev)}
       />
 
       {/* 15-Second Timeout Banner */}
@@ -189,8 +202,8 @@ const toggleFavorite = (lotId) => {
           <div>
             <strong>Timeout Error:</strong> {timeoutError}
           </div>
-          <button className="btn btn-primary" onClick={() => handleDelayChange(200)}>
-            <RefreshCw size={15} /> Reset Latency &amp; Refresh Now
+          <button className="btn btn-primary" onClick={() => loadLots()}>
+            <RefreshCw size={15} /> Refresh Now
           </button>
         </div>
       )}
@@ -201,9 +214,9 @@ const toggleFavorite = (lotId) => {
         <div className="list-column">
           <LotList
             lots={sortedLots}
-            totalCount={lots.length}
+            totalCount={displayLots.length}
             loading={loading}
-            onRefresh={() => loadLots(simulatedDelayMs, lots)}
+            onRefresh={() => loadLots()}
             onSelectLot={selectLot}
             covered={Boolean(selectedLot)}
             favoriteLotId={favoriteLotId}
@@ -224,6 +237,7 @@ const toggleFavorite = (lotId) => {
             onSelectLot={selectLot}
             selectedLotId={selectedLotId}
             showHeatZones={showHeatZones}
+            onToggleHeatZones={() => setShowHeatZones((prev) => !prev)}
           />
         )}
       </main>
@@ -240,30 +254,30 @@ const toggleFavorite = (lotId) => {
       <AdminModal
         open={showAdminModal}
         isAuthenticated={isAdminAuthenticated}
-        lots={lots}
-        onUploadComplete={(result) => {
-          appendSystemLog(`[ADMIN] Processed image for ${result.lot}: ${result.available}/${result.total_spaces} open.`);
-          loadLots(simulatedDelayMs, lots);
-        }}
         onLogin={() => {
           setIsAdminAuthenticated(true);
+          setShowAdminPanel(true);
           appendSystemLog('[ADMIN] Admin login successful.');
         }}
         onLogout={() => {
           setIsAdminAuthenticated(false);
+          setShowAdminPanel(false);
           appendSystemLog('[ADMIN] Admin logged out.');
         }}
+        onOpenPanel={() => setShowAdminPanel(true)}
         onClose={() => setShowAdminModal(false)}
       />
 
-      {showDemoPanel && (
-        <DemoToolbar
-          lots={lots}
-          simulatedDelayMs={simulatedDelayMs}
+      {isAdminAuthenticated && showAdminPanel && (
+        <AdminPanel
+          lots={displayLots}
           systemLogs={systemLogs}
-          onDelayChange={handleDelayChange}
-          onToggleLot={toggleLotUpdatingState}
-          onClose={() => setShowDemoPanel(false)}
+          connection={{ source: DATA_SOURCE, apiBase: API_BASE, loading, ...connection }}
+          onRefreshLots={() => loadLots()}
+          onClearLogs={() => setSystemLogs([])}
+          onSetAvailability={handleSetAvailability}
+          onUploadImage={handleUploadImage}
+          onClose={() => setShowAdminPanel(false)}
         />
       )}
     </div>
