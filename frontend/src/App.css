@@ -387,6 +387,23 @@ body {
   align-self: start;
 }
 
+/* Heat zone toggle in the map panel's top-right corner */
+.heat-toggle {
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.heat-toggle:hover {
+  color: #fb923c;
+  border-color: #fb923c;
+}
+
+.heat-toggle.active {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #fff;
+}
+
 .static-map-canvas {
   width: 100%;
   aspect-ratio: 1000 / 612;
@@ -982,11 +999,24 @@ body {
   background: var(--fs-navy);
 }
 
-/* Top crimson header */
+/* Top crimson header: brand on the left, menu button on the right */
 .fs-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   background: var(--fs-red);
   color: var(--fs-white);
   padding: 1.5rem 2rem;
+}
+
+.fs-header-top .fs-menu-toggle {
+  color: var(--fs-white);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.fs-header-top .fs-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.15);
 }
 
 /* Fresno State branding */
@@ -1017,17 +1047,6 @@ body {
   color: white;
   font-size: 0.9rem;
   margin-top: 0.4rem;
-}
-
-/* Bottom navy navigation */
-.fs-header-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1rem 2rem;
-  background: var(--fs-navy);
 }
 
 /* Navigation buttons */
@@ -1071,10 +1090,6 @@ body {
 
 /* Responsive layout */
 @media (max-width: 900px) {
-  .fs-header-bottom {
-    justify-content: center;
-  }
-
   .fs-brand {
     gap: 1rem;
   }
@@ -1120,18 +1135,18 @@ body {
   font-size: 0.85rem;
 }
 
-.fs-navbar-mobile .mobile-menu {
+.fs-navbar .mobile-menu {
   background: var(--fs-navy);
   color: white;
 }
 
-.fs-navbar-mobile .mobile-menu .fs-nav-actions,
-.fs-navbar-mobile .mobile-menu .fs-permit-filter {
+.fs-navbar .mobile-menu .fs-nav-actions,
+.fs-navbar .mobile-menu .fs-permit-filter {
   flex-direction: column;
   align-items: stretch;
 }
 
-.fs-navbar-mobile .mobile-menu .fs-action,
-.fs-navbar-mobile .mobile-menu .fs-chip {
+.fs-navbar .mobile-menu .fs-action,
+.fs-navbar .mobile-menu .fs-chip {
   justify-content: center;
 }
