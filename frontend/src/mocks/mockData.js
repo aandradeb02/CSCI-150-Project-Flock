@@ -13,8 +13,8 @@ export const INITIAL_LOTS = [
     lastUpdated: 'Just now',
     fiveMinDelta: +11,
     coordinates: {
-      points: [[667, 522], [663, 524], [625, 523], [603, 522], [588, 520], [561, 512], [562, 578], [729, 578], [729, 522]],
-      label: { x: 644, y: 550 }
+      points: [[665, 523], [625, 523], [603, 522], [588, 520], [561, 512], [562, 578], [665, 578]],
+      label: { x: 613, y: 550 }
     },
     hasForecastData: true,
     forecasts: {
@@ -42,8 +42,8 @@ export const INITIAL_LOTS = [
     lastUpdated: '1 min ago',
     fiveMinDelta: +3,
     coordinates: {
-      points: [[668, 451], [668, 519], [729, 519], [729, 451]],
-      label: { x: 698, y: 485 }
+      points: [[668, 451], [668, 578], [729, 578], [729, 451]],
+      label: { x: 698, y: 514 }
     },
     hasForecastData: false,
     forecasts: { hourly: [], daily: [] }
