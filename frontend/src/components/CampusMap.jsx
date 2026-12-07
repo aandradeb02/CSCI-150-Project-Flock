@@ -122,7 +122,7 @@ export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZo
   );
 
   return (
-    <section className="panel map-panel">
+    <section className="panel map-panel compact-map">
       <div className="panel-header">
         <div>
           <h2>Fresno State Campus Parking Map</h2>
