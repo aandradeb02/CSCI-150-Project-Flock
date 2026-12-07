@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Flame } from 'lucide-react';
 import CampusMapBase from './CampusMapBase';
 import LotSkeleton from './LotSkeleton';
 import { getLotLabelLayout } from '../services/lotLabelLayout';
@@ -113,7 +114,7 @@ export function CampusMapSvg({ lots, onSelectLot, selectedLotId = null, showHeat
 
 // Right Column: Customized Fresno State Static Parking Map
 // Selecting a lot that has a skeleton zooms the map in on it; deselecting zooms back out.
-export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZones }) {
+export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZones = false, onToggleHeatZones }) {
   const selectedLot = lots.find((lot) => lot.id === selectedLotId);
   const zoomLot = selectedLot?.coordinates && hasLotSkeleton(selectedLot.code) ? selectedLot : null;
   const viewBox = useAnimatedViewBox(
@@ -131,6 +132,19 @@ export default function CampusMap({ lots, onSelectLot, selectedLotId, showHeatZo
               : 'Click any highlighted lot on the map to view its occupancy forecast'}
           </p>
         </div>
+
+        {onToggleHeatZones && (
+          <button
+            type="button"
+            className={`icon-btn heat-toggle ${showHeatZones ? 'active' : ''}`}
+            aria-label={showHeatZones ? 'Hide heat zones' : 'Show heat zones'}
+            title={showHeatZones ? 'Hide heat zones' : 'Show heat zones'}
+            aria-pressed={showHeatZones}
+            onClick={onToggleHeatZones}
+          >
+            <Flame size={20} />
+          </button>
+        )}
       </div>
 
       {/* Map Legend */}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, Shield, User, Flame } from 'lucide-react';
+import { Menu, X, Shield, User } from 'lucide-react';
 
 const PERMIT_OPTIONS = [
   { id: 'All', label: 'All Lots' },
@@ -13,8 +13,6 @@ function NavOptions({
   currentUser,
   onOpenAccount,
   onOpenAdmin,
-  showHeatZones,
-  onToggleHeatZones,
   onAction = () => {}
 }) {
   const run = (fn) => () => {
@@ -25,18 +23,6 @@ function NavOptions({
   return (
     <>
       <div className="nav-actions fs-nav-actions">
-        {onToggleHeatZones && (
-          <button
-            type="button"
-            className={`btn btn-outline fs-action ${showHeatZones ? 'active' : ''}`}
-            aria-pressed={Boolean(showHeatZones)}
-            onClick={run(onToggleHeatZones)}
-          >
-            <Flame size={18} />
-            {showHeatZones ? 'Hide Heat Zones' : 'Show Heat Zones'}
-          </button>
-        )}
-
         <button
           type="button"
           className="btn btn-outline fs-action"
@@ -103,18 +89,12 @@ function FresnoBrand({ compact = false }) {
   );
 }
 
-export default function Navbar({
-  isMobile,
-  showHeatZones,
-  onToggleHeatZones,
-  ...options
-}) {
+export default function Navbar({ isMobile, ...options }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Switching between the desktop and mobile layouts never leaves the menu open.
   useEffect(() => {
-    if (!isMobile) {
-      setMenuOpen(false);
-    }
+    setMenuOpen(false);
   }, [isMobile]);
 
   useEffect(() => {
@@ -134,39 +114,31 @@ export default function Navbar({
     };
   }, [menuOpen]);
 
-  if (!isMobile) {
-    return (
-      <header className="navbar fs-navbar">
-        <div className="fs-header-top">
-          <FresnoBrand />
-        </div>
-
-        <nav className="fs-header-bottom" aria-label="Main navigation">
-          <NavOptions
-            {...options}
-            showHeatZones={showHeatZones}
-            onToggleHeatZones={onToggleHeatZones}
-          />
-        </nav>
-      </header>
-    );
-  }
+  const menuToggle = (
+    <button
+      type="button"
+      className="icon-btn fs-menu-toggle"
+      aria-label="Open menu"
+      aria-expanded={menuOpen}
+      onClick={() => setMenuOpen(true)}
+    >
+      <Menu size={22} />
+    </button>
+  );
 
   return (
-    <header className="navbar mobile fs-navbar fs-navbar-mobile">
-      <div className="fs-mobile-header">
-        <FresnoBrand compact />
-
-        <button
-          type="button"
-          className="icon-btn fs-menu-toggle"
-          aria-label="Open menu"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(true)}
-        >
-          <Menu size={22} />
-        </button>
-      </div>
+    <header className={`navbar fs-navbar ${isMobile ? 'mobile fs-navbar-mobile' : ''}`}>
+      {isMobile ? (
+        <div className="fs-mobile-header">
+          <FresnoBrand compact />
+          {menuToggle}
+        </div>
+      ) : (
+        <div className="fs-header-top">
+          <FresnoBrand />
+          {menuToggle}
+        </div>
+      )}
 
       <div
         className={`menu-backdrop ${menuOpen ? 'open' : ''}`}

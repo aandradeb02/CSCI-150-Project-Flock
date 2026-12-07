@@ -179,8 +179,6 @@ const toggleFavorite = (lotId) => {
         currentUser={currentUser}
         onOpenAccount={() => setShowAccountModal(true)}
         onOpenAdmin={() => setShowAdminModal(true)}
-        showHeatZones={showHeatZones}
-        onToggleHeatZones={() => setShowHeatZones((prev) => !prev)}
       />
 
       {/* 15-Second Timeout Banner */}
@@ -224,6 +222,7 @@ const toggleFavorite = (lotId) => {
             onSelectLot={selectLot}
             selectedLotId={selectedLotId}
             showHeatZones={showHeatZones}
+            onToggleHeatZones={() => setShowHeatZones((prev) => !prev)}
           />
         )}
       </main>

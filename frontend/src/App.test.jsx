@@ -20,6 +20,15 @@ const renderApp = async () => {
 };
 
 const click = (name) => fireEvent.click(screen.getByRole('button', { name }));
+// The navbar options live in the hamburger menu on every screen size.
+const openMenu = () => {
+  if (!screen.queryByRole('navigation', { name: 'Main menu' })) click('Open menu');
+};
+const menuButton = (name) => {
+  openMenu();
+  return within(screen.getByRole('navigation', { name: 'Main menu' })).getByRole('button', { name });
+};
+const menuClick = (name) => fireEvent.click(menuButton(name));
 const pressShiftD = (target = window) => fireEvent.keyDown(target, { key: 'D', shiftKey: true });
 const cardFor = (name) => screen.getByRole('heading', { name }).closest('.lot-card');
 
@@ -50,7 +59,7 @@ describe('App: permit filter', () => {
 
   it('narrows the list and the map to student lots', async () => {
     const { container } = await renderApp();
-    click('Green (General)');
+    menuClick('Green (General)');
     await advance(200);
 
     expect(screen.getByText(new RegExp(`Showing ${STUDENT_COUNT} of ${TOTAL} lot`))).toBeInTheDocument();
@@ -61,11 +70,11 @@ describe('App: permit filter', () => {
 
   it('narrows to staff lots and back to all', async () => {
     await renderApp();
-    click('Yellow (Staff)');
+    menuClick('Yellow (Staff)');
     await advance(200);
     expect(screen.getByText(new RegExp(`Showing ${STAFF_COUNT} of ${TOTAL} lot`))).toBeInTheDocument();
 
-    click('All Lots');
+    menuClick('All Lots');
     await advance(200);
     expect(screen.getByText(new RegExp(`Showing ${TOTAL} of ${TOTAL} lot`))).toBeInTheDocument();
   });
@@ -80,7 +89,20 @@ describe('App: layout', () => {
     expect(listHeading()).toBeInTheDocument();
     expect(mapHeading()).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Split/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Open menu' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
+  });
+
+  it('toggles heat zones from the flame button on the map panel', async () => {
+    const { container } = await renderApp();
+    const studentShape = () => container.querySelector('.map-panel .lot-shape[stroke="#16a34a"]');
+    expect(studentShape()).toHaveAttribute('fill', '#16a34a');
+
+    click('Show heat zones');
+    expect(studentShape().getAttribute('fill')).not.toBe('#16a34a');
+    expect(screen.getByRole('button', { name: 'Hide heat zones' })).toHaveAttribute('aria-pressed', 'true');
+
+    click('Hide heat zones');
+    expect(studentShape()).toHaveAttribute('fill', '#16a34a');
   });
 
   it('shows only the list on a portrait (mobile) screen', async () => {
@@ -113,7 +135,7 @@ describe('App: mobile menu', () => {
     await renderApp();
 
     click('Open menu');
-    click('Yellow (Staff)');
+    menuClick('Yellow (Staff)');
     await advance(200);
 
     expect(menu()).not.toBeInTheDocument();
@@ -125,7 +147,7 @@ describe('App: mobile menu', () => {
     await renderApp();
 
     click('Open menu');
-    click('Account');
+    menuClick('Account');
     expect(screen.getByRole('heading', { name: 'User Login' })).toBeInTheDocument();
   });
 });
@@ -177,14 +199,14 @@ describe('App: forecast', () => {
   it('closes the forecast when the permit filter hides its lot, and stays closed after', async () => {
     const { container } = await renderApp();
     fireEvent.click(cardFor(FIRST_LOT.name)); // a student lot
-    click('Yellow (Staff)');
+    menuClick('Yellow (Staff)');
     await advance(200);
 
     expect(panel()).not.toBeInTheDocument();
     expect(container.querySelector('.map-lot-group.selected')).toBeNull();
     expect(screen.getByText(new RegExp(`Showing ${STAFF_COUNT} of ${TOTAL} lot`))).toBeInTheDocument();
 
-    click('All Lots');
+    menuClick('All Lots');
     await advance(200);
     expect(panel()).not.toBeInTheDocument();
   });
@@ -192,7 +214,7 @@ describe('App: forecast', () => {
   it('ignores Escape while a modal is open over the forecast', async () => {
     await renderApp();
     fireEvent.click(cardFor(FIRST_LOT.name));
-    click('Account');
+    menuClick('Account');
 
     fireEvent.keyDown(screen.getByLabelText('Email'), { key: 'Escape' });
     expect(panel()).toBeInTheDocument();
@@ -231,7 +253,7 @@ describe('App: user account', () => {
     await renderApp();
     const fetchSpy = mockBackend(200, { email: 'student@mail.fresnostate.edu', role: 'student' });
 
-    click('Account');
+    menuClick('Account');
     fillLogin('Email', 'student@mail.fresnostate.edu', 'Password', 'password123');
     await advance(0); // let the fake backend reply
 
@@ -244,18 +266,18 @@ describe('App: user account', () => {
     });
     expect(screen.queryByRole('heading', { name: 'User Login' })).not.toBeInTheDocument();
 
-    click('student@mail.fresnostate.edu');
+    menuClick('student@mail.fresnostate.edu');
     click('Log Out');
 
     expect(localStorage.getItem('flocklite_user')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Account' })).toBeInTheDocument();
+    expect(menuButton('Account')).toBeInTheDocument();
   });
 
   it('shows the backend error and stays logged out on a wrong password', async () => {
     await renderApp();
     mockBackend(401, { error: 'Invalid email or password.' });
 
-    click('Account');
+    menuClick('Account');
     fillLogin('Email', 'student@mail.fresnostate.edu', 'Password', 'wrongpass');
     await advance(0);
 
@@ -267,7 +289,7 @@ describe('App: user account', () => {
     await renderApp();
     const fetchSpy = mockBackend(201, { email: 'new@mail.fresnostate.edu', role: 'staff' });
 
-    click('Account');
+    menuClick('Account');
     click('Create an account');
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'new@mail.fresnostate.edu' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password123' } });
@@ -278,14 +300,14 @@ describe('App: user account', () => {
     expect(fetchSpy).toHaveBeenCalledWith('/api/accounts/signup/', expect.objectContaining({
       body: JSON.stringify({ email: 'new@mail.fresnostate.edu', password: 'password123', role: 'staff' })
     }));
-    expect(screen.getByRole('button', { name: 'new@mail.fresnostate.edu' })).toBeInTheDocument();
+    expect(menuButton('new@mail.fresnostate.edu')).toBeInTheDocument();
   });
 
   it('rejects a short password before calling the backend', async () => {
     await renderApp();
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
 
-    click('Account');
+    menuClick('Account');
     click('Create an account');
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'new@mail.fresnostate.edu' } });
     fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'short' } });
@@ -298,7 +320,7 @@ describe('App: user account', () => {
   it('starts signed in when a user was saved earlier', async () => {
     localStorage.setItem('flocklite_user', JSON.stringify({ username: 'returning_user' }));
     await renderApp();
-    expect(screen.getByRole('button', { name: 'returning_user' })).toBeInTheDocument();
+    expect(menuButton('returning_user')).toBeInTheDocument();
   });
 });
 
@@ -306,20 +328,20 @@ describe('App: admin login', () => {
   it('accepts the demo credentials', async () => {
     await renderApp();
 
-    click('Admin');
+    menuClick('Admin');
     fillLogin('Admin User ID', 'admin', 'Admin Password', 'admin');
 
     expect(alert).toHaveBeenCalledWith('Admin login successful.');
     expect(screen.queryByRole('heading', { name: 'Admin Login' })).not.toBeInTheDocument();
 
-    click('Admin');
+    menuClick('Admin');
     expect(screen.getByText(/Currently authenticated as/)).toBeInTheDocument();
   });
 
   it('rejects wrong credentials and keeps the modal open', async () => {
     await renderApp();
 
-    click('Admin');
+    menuClick('Admin');
     fillLogin('Admin User ID', 'admin', 'Admin Password', 'wrong');
 
     expect(alert).toHaveBeenCalledWith('Demo credentials: username "admin", password "admin"');
@@ -344,7 +366,7 @@ describe('App: demo controls', () => {
 
   it('ignores Shift+D while typing in a field', async () => {
     await renderApp();
-    click('Account');
+    menuClick('Account');
     pressShiftD(screen.getByLabelText('Email'));
     expect(toolbar()).not.toBeInTheDocument();
   });
